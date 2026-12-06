@@ -822,56 +822,61 @@ sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'||event==='TOK
 <!-- Tablet and desktop only: show the complete portrait inside friend cards.
      The mobile layout (below 600px) is intentionally untouched. -->
 <style>
-@media (min-width:600px) {
-  .circle-grid .friend-card .friend-open,
-  .friend-grid .friend-card .friend-open,
-  #weeklyActivity .weekly-person-card .friend-open {
-    min-width: 0;
-    width: 100%;
-  }
+/* TABLET + DESKTOP PHOTO FIX
+   Match the mobile card image style.
+   Mobile view remains completely untouched. */
 
-  .circle-grid .friend-card .avatar,
-  .friend-grid .friend-card .avatar,
+@media (min-width: 600px) {
+
+  /* Friend cards and weekly activity cards */
+  .circle-grid .avatar,
+  .friend-grid .avatar,
   #weeklyActivity .weekly-person-card .avatar {
-    box-sizing: border-box;
-    display: grid;
-    place-items: center;
+
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
-    aspect-ratio: 4 / 5 !important;
+    aspect-ratio: 1 / 1.06 !important;
+
+    display: block;
     overflow: hidden;
+    border-radius: 12px;
     background: #e8e8e5;
-    border-radius: 13px;
-    flex: 0 0 auto;
   }
 
-  .circle-grid .friend-card .avatar img,
-  .friend-grid .friend-card .avatar img,
+  .circle-grid .avatar img,
+  .friend-grid .avatar img,
   #weeklyActivity .weekly-person-card .avatar img {
-    display: block;
+
     width: 100% !important;
     height: 100% !important;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain !important;
+
+    display: block;
+    object-fit: cover !important;
     object-position: center center;
+
+  }
+
+  /* Special person card: retain the original
+     compact mobile-style image and text layout. */
+
+  .special-person-card {
+    grid-template-columns: 94px minmax(0, 1fr) !important;
+    align-items: center !important;
   }
 
   .special-person-card .avatar {
-    box-sizing: border-box;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    aspect-ratio: 4 / 5 !important;
+    width: 94px !important;
+    height: 112px !important;
+    aspect-ratio: auto !important;
     overflow: hidden;
-    background: #e8e8e5;
+    border-radius: 12px;
   }
 
   .special-person-card .avatar img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center center;
   }
 }
