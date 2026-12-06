@@ -912,142 +912,99 @@ sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'||event==='TOK
   .circle-grid,.friend-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
-/* ==========================================
-   SPECIAL PERSON — IPAD & DESKTOP SKETCH LAYOUT
-   Mobile layout remains unchanged.
-========================================== */
 
-@media (min-width: 600px) {
+<style>
+  /* =========================================
+   FRIEND CARDS — CONSISTENT ON ALL SCREENS
+   Mobile, iPad and Desktop
+   ========================================= */
 
-  #specialPersonCard {
-    display: grid;
-    grid-template-columns: minmax(0, 430px);
-    justify-content: start;
-    align-items: start;
-  }
-
-  #specialPersonCard .special-person-card {
-    width: 100%;
-    max-width: 430px;
-    box-sizing: border-box;
-
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    grid-template-rows: auto auto auto auto;
-    column-gap: 14px;
-    row-gap: 9px;
-
-    align-items: center;
-    padding: 14px;
-    border-radius: 18px;
-    background: #fffefa;
-    border: 1px solid #e8e6de;
-  }
-
-  /* Make the existing content wrapper transparent to the grid */
-  #specialPersonCard .special-person-card > div:last-child {
-    display: contents !important;
-  }
-
-  /* Photo — left side */
-  #specialPersonCard .special-person-card > .avatar {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    aspect-ratio: 1 / 1 !important;
-
-    border-radius: 13px;
-    overflow: hidden;
-    background: #e8e8e5;
-  }
-
-  #specialPersonCard .special-person-card > .avatar img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  /* Name underneath the photo */
-  #specialPersonCard .special-person-card .friend-name {
-    grid-column: 1;
-    grid-row: 3;
-
-    display: block;
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.35;
-    margin: 2px 0 0;
-  }
-
-  /* Username underneath the name */
-  #specialPersonCard .special-person-card .friend-handle {
-    grid-column: 1;
-    grid-row: 4;
-
-    font-size: 11px;
-    color: #888d84;
-    margin: 0;
-  }
-
-  /* Two count boxes on the right */
-  #specialPersonCard .special-person-card .special-counts {
-    grid-column: 2;
-    grid-row: 1;
-
-    display: flex !important;
-    gap: 8px;
-    width: 100%;
-    margin: 0 !important;
-  }
-
-  #specialPersonCard .special-person-card .special-count {
-    flex: 1;
-    min-width: 0;
-    height: 43px;
-    padding: 0;
-
-    display: grid;
-    place-items: center;
-
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 800;
-  }
-
-  /* Heart button underneath the counts */
-  #specialPersonCard .special-person-card .special-heart {
-    grid-column: 2;
-    grid-row: 2 / span 3;
-
-    width: 100% !important;
-    height: 48px !important;
-    min-height: 48px !important;
-
-    display: grid !important;
-    place-items: center !important;
-
-    margin: 0 !important;
-    padding: 0;
-
-    border: 0;
-    border-radius: 11px;
-    background: #f8e8e8;
-    color: #bd6876;
-  }
-
-  #specialPersonCard .special-person-card .special-heart .ig-heart {
-    width: 25px;
-    height: 25px;
-  }
-
-  #specialPersonCard .special-person-card .special-heart:disabled {
-    background: #f0efeb !important;
-    color: #b6b7b0 !important;
-  }
+/* Keep the cards compact instead of stretching */
+.circle-grid,
+.friend-grid,
+#weeklyActivity {
+  display: grid !important;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(260px, 300px)
+  ) !important;
+  gap: 22px !important;
+  justify-content: start !important;
+  align-items: start !important;
 }
+
+/* Individual friend cards */
+.circle-grid > *,
+.friend-grid > *,
+#weeklyActivity .weekly-person-card {
+  width: 100% !important;
+  max-width: 300px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Large photo at the top */
+.circle-grid .avatar,
+.friend-grid .avatar,
+#weeklyActivity .weekly-person-card .avatar,
+.special-person-card .avatar {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 1 / 1.06 !important;
+  display: block !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  background: #e8e8e5;
+}
+
+/* Image fills the photo area */
+.circle-grid .avatar img,
+.friend-grid .avatar img,
+#weeklyActivity .weekly-person-card .avatar img,
+.special-person-card .avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+/* Special person: vertical card, NOT horizontal */
+.special-person-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 300px !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep the stats in one row */
+.special-person-card .stats,
+.special-person-card .friend-stats {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+}
+
+/* Heart button occupies its own row */
+.special-person-card .heart-button,
+.special-person-card .send-heart {
+  width: 100% !important;
+}
+
+/* Desktop: never stretch a single card */
+@media (min-width: 900px) {
+  .circle-grid,
+  .friend-grid,
+  #weeklyActivity {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(260px, 300px)
+    ) !important;
+  }
+} 
 </style>
