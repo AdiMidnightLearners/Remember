@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ee">
+<title>remember — keep your people close</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f4ee;--white:#fffefa;--ink:#202720;--muted:#858a80;--line:#e8e7df;--forest:#263c31;--forest2:#405b49;--rose:#c46e75;--rose-pale:#f7e9e8;--sage:#e8ece2;--shadow:0 12px 34px rgba(36,52,42,.07);--script:'Manrope',sans-serif;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:3px}.hidden{display:none!important}
+.app{width:100%;max-width:480px;min-height:100dvh;margin:0 auto;position:relative;background:var(--paper);overflow:hidden}.screen{display:none;min-height:100dvh;padding:0 23px 112px}.screen.active{display:block;animation:in .2s ease}@keyframes in{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+.auth-screen{min-height:100dvh;padding:34px 25px 45px;display:flex;align-items:center}.auth-inner{width:100%;max-width:390px;margin:auto}.brand{font:800 25px var(--display);letter-spacing:-1.5px}.brand span{color:var(--rose)}.kicker{margin-top:8px;font-size:9px;letter-spacing:2px;font-weight:700;color:var(--rose)}.auth-title{font:700 42px/1.02 var(--display);letter-spacing:-2.2px;margin:43px 0 10px;max-width:330px}.script{font:700 25px/1.2 var(--display);color:var(--rose);letter-spacing:-.5px}.auth-copy{max-width:290px;color:var(--muted);font-size:12px;line-height:1.75;margin:17px 0 27px}.field{margin:14px 0}.field label{display:block;font-size:9px;letter-spacing:1.35px;font-weight:700;color:#737b71;margin-bottom:8px}.field input{width:100%;height:49px;border:1px solid var(--line);border-radius:13px;background:var(--white);padding:0 14px;color:var(--ink);font-size:13px;outline:none;transition:border .18s,box-shadow .18s}.field input:focus{border-color:#b77a7e;box-shadow:0 0 0 3px #c46e7515}.field input::placeholder{color:#b0b2aa}.gender-select{display:none}.gender-picker{position:relative}.gender-trigger{width:100%;height:49px;border:1px solid var(--line);border-radius:13px;background:var(--white);padding:0 14px;color:var(--ink);font-size:13px;text-align:left;display:flex;align-items:center;justify-content:space-between}.gender-trigger:after{content:"⌄";font-size:17px;color:var(--muted)}.gender-menu{position:absolute;z-index:25;left:0;right:0;top:calc(100% + 7px);padding:6px;border:1px solid var(--line);border-radius:15px;background:#fffefa;box-shadow:0 14px 35px rgba(30,42,33,.16)}.gender-menu[hidden]{display:none}.gender-option{width:100%;border:0;border-radius:10px;background:transparent;padding:13px 12px;text-align:left;color:var(--ink);font-size:13px}.gender-option[aria-selected=true]{background:var(--sage);color:var(--forest);font-weight:800}.gender-option+.gender-option{margin-top:3px}.hint{font-size:10px;line-height:1.6;color:var(--muted);margin-top:7px}.primary{width:100%;min-height:49px;border:0;border-radius:13px;background:var(--forest);color:white;font-size:10px;font-weight:800;letter-spacing:1.1px;transition:transform .15s,background .15s}.primary:active{transform:scale(.985);background:var(--forest2)}.auth-switch{display:flex;justify-content:center;gap:5px;margin-top:19px;color:var(--muted);font-size:11px}.text-button{border:0;background:none;color:var(--rose);font-size:11px;font-weight:700;padding:3px 4px}.auth-foot{margin-top:34px;padding-top:15px;border-top:1px solid var(--line);font-size:9px;color:#a0a49b;line-height:1.6}
+.topbar{height:67px;display:flex;align-items:center;justify-content:space-between}.topbar .brand{font-size:22px}.avatar-mini{width:35px;height:35px;flex:0 0 35px;border:0;padding:0;border-radius:50%;background:var(--tone,#e4e8dc);display:grid;place-items:center;overflow:hidden;font:700 12px var(--display);color:var(--forest);cursor:pointer}.avatar-mini img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.eyebrow{font-size:9px;letter-spacing:1.8px;font-weight:800;color:var(--rose)}.page-head{padding:21px 0 22px}.page-title{font:800 32px/1.08 var(--display);letter-spacing:-1.5px;margin:8px 0}.page-title em{font:800 32px/1.08 var(--display);font-style:normal;color:var(--rose);letter-spacing:-1.5px}.lede{font-size:12px;line-height:1.7;color:var(--muted);margin:0;max-width:320px}
+.welcome{margin:12px 0 27px;padding:23px 21px 20px;border-radius:22px;background:var(--forest);color:white;position:relative;overflow:hidden;box-shadow:0 16px 36px #263c311c}.welcome:after{content:'♡';position:absolute;right:8px;top:-29px;color:#ffffff0c;font:150px/1 var(--display)}.welcome .eyebrow{color:#d4dfb7}.welcome h1{font:700 29px/1.12 var(--display);letter-spacing:-1.2px;margin:12px 0 8px;max-width:255px;position:relative;z-index:1}.welcome p{font-size:11px;line-height:1.65;color:#d4ddd5;max-width:255px;margin:0;position:relative;z-index:1}.welcome-foot{display:flex;align-items:center;justify-content:space-between;margin-top:22px;position:relative;z-index:1}.code-label{font-size:8px;letter-spacing:1.4px;color:#c3d0c4}.code-value{font:700 13px var(--display);letter-spacing:1.2px;margin-top:5px}.copy-btn{border:1px solid #ffffff40;background:#ffffff12;color:white;border-radius:10px;padding:10px 12px;font-size:9px;font-weight:700}
+.section-row{display:flex;align-items:center;justify-content:space-between;margin:25px 0 12px}.section-row h2{font:800 16px var(--display);letter-spacing:-.5px;margin:0}.section-row button{border:0;background:none;color:var(--rose);font-size:9px;font-weight:800;letter-spacing:.8px;padding:8px 0}
+.friend-list{display:grid;gap:9px}.friend-card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:17px;background:var(--white);padding:12px;box-shadow:var(--shadow);transition:transform .15s,border .15s}.friend-card:active{transform:scale(.99)}.avatar{width:47px;height:47px;flex:none;border-radius:15px;background:var(--tone,#e4e8dc);display:grid;place-items:center;color:var(--forest);font:800 15px var(--display)}.friend-meta{min-width:0;flex:1}.friend-name{font-size:12px;font-weight:800}.friend-handle{font-size:10px;color:var(--muted);margin-top:3px}.friend-status{font-size:9px;color:var(--rose);margin-top:5px;font-weight:700}.heart-btn{width:42px;height:42px;flex:none;border:1px solid #efd9d8;border-radius:14px;background:var(--rose-pale);color:var(--rose);display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .15s,background .15s}.heart-btn:active:not(:disabled){transform:scale(.9);background:#f1d9d9}.heart-btn:disabled{background:#f0efeb;border-color:#e8e7df;color:#b6b7b0;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}.stat{padding:15px;border-radius:16px;background:var(--sage)}.stat:nth-child(2){background:#eee8e2}.stat strong{display:block;font:800 24px var(--display);letter-spacing:-1px}.stat span{display:block;font-size:8px;font-weight:800;letter-spacing:1.1px;color:var(--muted);margin-top:4px}
+.bottom-nav{position:fixed;z-index:8;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:calc(75px + env(safe-area-inset-bottom));padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#fffefaed;backdrop-filter:blur(18px);border-top:1px solid var(--line)}.bottom-nav button{width:58px;border:0;background:none;color:#999e95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:8px;font-weight:800;letter-spacing:1px}.bottom-nav button.active{color:var(--forest)}.nav-icon{font-size:19px;line-height:1}.bottom-nav button.active .nav-icon{color:var(--rose)}
+.search{width:100%;height:47px;border:1px solid var(--line);border-radius:13px;background:var(--white);padding:0 14px;font-size:12px;margin:2px 0 15px;outline:none}.activity-list{display:grid;gap:9px}.activity-card{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--white)}.activity-symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--rose-pale);color:var(--rose);font-size:19px}.activity-copy{font-size:11px;line-height:1.5;flex:1}.activity-time{font-size:8px;color:var(--muted);white-space:nowrap}.empty{text-align:center;padding:32px 14px;color:var(--muted);font-size:11px;line-height:1.7}.empty strong{display:block;color:var(--ink);font:700 15px/1.35 var(--display);margin-bottom:4px}
+.profile-cover{height:112px;border-radius:20px;background:linear-gradient(115deg,#dfe7d8,#cbd8c9);margin-top:10px;position:relative;overflow:hidden}.profile-cover:after{content:'a little note';position:absolute;right:17px;bottom:10px;font:700 16px var(--display);color:#fff9;letter-spacing:-.3px}.profile-person{display:flex;align-items:flex-end;gap:13px;margin:-27px 0 17px 13px;position:relative}.profile-person .avatar{width:69px;height:69px;border:4px solid var(--paper);border-radius:22px;font-size:20px}.profile-person h2{font:800 21px var(--display);letter-spacing:-.7px;margin:0 0 4px}.profile-person p{font-size:10px;color:var(--muted);margin:0}.panel{padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--white);margin:12px 0}.panel h3{font:800 13px var(--display);margin:0 0 13px}.swatches{display:flex;gap:12px;flex-wrap:wrap}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #d6d8d0}.swatch.selected{box-shadow:0 0 0 2px var(--forest)}.secondary{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.8px}
+.detail-back{display:flex;align-items:center;gap:12px;padding:17px 0 20px}.back-btn{width:37px;height:37px;border:1px solid var(--line);border-radius:12px;background:var(--white);font-size:18px}.detail-hero{position:relative;background:var(--forest);color:white;border-radius:21px;padding:23px;margin:8px 0 17px}.detail-hero .avatar{width:69px;height:69px;border-radius:22px;font-size:21px}
+.birthday-hero-note{position:absolute;top:23px;right:22px;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(226,198,125,.42);border-radius:11px;background:linear-gradient(115deg,rgba(255,247,220,.16),rgba(213,177,94,.22));color:#f3dfa9;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}.birthday-hero-note .spark{font-size:15px;line-height:1}.birthday-hero-note small{display:block;font-size:7px;letter-spacing:1.2px;font-weight:800;opacity:.8}.birthday-hero-note strong{display:block;margin-top:2px;font-size:11px;font-weight:750;white-space:nowrap}@media(max-width:380px){.birthday-hero-note{top:19px;right:17px;padding:6px 8px}.birthday-hero-note strong{font-size:10px}}.detail-hero h1{font:800 27px var(--display);letter-spacing:-1px;margin:14px 0 4px}.detail-hero p{font-size:10px;color:#cbd7cd;margin:0}.detail-hero .heart-btn{width:100%;height:46px;margin-top:20px;border:0;background:#dbe7bd;color:var(--forest);font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:9px}.detail-hero .heart-btn:disabled{background:#d9ddd3;color:#788077}
+.overlay{position:fixed;inset:0;z-index:15;background:#17201988;display:none;align-items:flex-end;justify-content:center;padding:12px}.overlay.open{display:flex}.sheet{width:min(450px,100%);background:var(--paper);border-radius:22px;padding:22px 20px max(22px,env(safe-area-inset-bottom));box-shadow:0 20px 50px #0002}.sheet h3{font:800 21px var(--display);letter-spacing:-.7px;margin:0 0 5px}.sheet p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 15px}.sheet-actions{display:flex;gap:9px;margin-top:14px}.sheet-actions>*{flex:1}.toast{position:fixed;z-index:30;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:.2s;background:var(--ink);color:white;padding:12px 16px;border-radius:11px;font-size:10px;white-space:nowrap;max-width:90vw;text-align:center;box-shadow:0 10px 25px #0002}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){body{padding:18px 0}.app{border-radius:26px;box-shadow:0 15px 60px #263c3110;min-height:calc(100dvh - 36px);overflow:hidden}.bottom-nav{bottom:18px;border-radius:0 0 26px 26px}.screen{min-height:calc(100dvh - 36px)}}
+
+/* Updated friend discovery and profile polish */
+.circle-grid,.friend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.circle-grid .friend-card,.friend-grid .friend-card{min-width:0;min-height:190px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:13px;border-radius:18px}
+.circle-grid .friend-open,.friend-grid .friend-open{width:100%;display:flex!important;flex-direction:column;align-items:flex-start!important;gap:9px!important}
+.circle-grid .avatar,.friend-grid .avatar{width:100%;height:96px;border-radius:13px;font-size:23px;object-fit:cover}
+.circle-grid .friend-meta,.friend-grid .friend-meta{width:100%;flex:none}
+.circle-grid .heart-btn,.friend-grid .heart-btn{width:100%;height:37px;border-radius:11px;font-size:18px}
+.heart-btn.glowing{background:#fae1e4!important;border-color:#e8a0a8!important;color:#bd5966!important;box-shadow:0 0 0 2px #eaa4ad38,0 0 17px 5px #df7e8b66,0 0 30px 8px #e9a2aa33!important}
+.heart-btn:disabled:not(.glowing){background:#f0efeb;color:#b6b7b0}
+.friend-grid .friend-card{min-height:165px}
+.friend-grid .count-pill{display:inline-flex;align-items:center;gap:5px;background:#f8e9e9;color:#b75e68;border-radius:99px;padding:5px 8px;font-size:9px;font-weight:800;margin-top:8px}
+.profile-cover{background-position:center;background-size:cover}
+.profile-person .avatar{overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.profile-person .avatar img{display:block}
+@media(max-width:360px){.circle-grid,.friend-grid{gap:8px}.circle-grid .friend-card,.friend-grid .friend-card{padding:10px;min-height:180px}}
+
+/* refined, uniform friend tiles */
+.circle-grid,.friend-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
+.circle-grid .friend-card,.friend-grid .friend-card{
+  min-height:0;height:100%;padding:11px;gap:9px;border-radius:17px;
+  background:#fffefa;border:1px solid #e9e7df;box-shadow:0 4px 16px rgba(34,48,39,.035);
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+}
+.circle-grid .friend-open,.friend-grid .friend-open{
+  width:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;
+  display:flex;flex-direction:column;align-items:stretch;gap:9px;text-align:left;
+}
+.circle-grid .avatar,.friend-grid .avatar{
+  width:100%;height:auto;aspect-ratio:1/1.06;border-radius:12px;
+  display:grid;place-items:center;font-size:24px;object-fit:cover;overflow:hidden;
+}
+.circle-grid .avatar img,.friend-grid .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.circle-grid .friend-meta,.friend-grid .friend-meta{width:100%;min-width:0;flex:1}
+.friend-name{display:block;font-size:12px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.friend-handle{display:block;font-size:10px;margin-top:3px;color:#858a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.friend-status{display:block;font-size:9px;margin-top:6px;color:#a16e72;font-weight:600;line-height:1.4}
+.circle-grid .heart-btn,.friend-grid .heart-btn{
+  width:100%;height:38px;border-radius:10px;border:1px solid #e8e5dc;
+  background:#f7f6f1;color:#343d35;box-shadow:none!important;font-size:19px;
+}
+.heart-btn.glowing{box-shadow:none!important;background:#f7f6f1!important;border-color:#e8e5dc!important;color:#343d35!important}
+.heart-btn:disabled{background:#f7f6f1!important;color:#c16d76!important;border-color:#e8e5dc!important;opacity:1}
+.heart-btn.is-liked{background:#f9e8e8!important;border-color:#f0d4d4!important;color:#c45e68!important}
+.detail-hero .heart-btn{box-shadow:none!important}
+.profile-person{align-items:center;margin:22px 0 20px 13px}
+.profile-person .avatar{flex:none}
+@media(max-width:360px){.circle-grid,.friend-grid{gap:9px}.circle-grid .friend-card,.friend-grid .friend-card{padding:9px}}
+
+
+/* Refined activity timeline and Instagram-inspired heart icon */
+.ig-heart{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.heart-btn{font-size:0!important}
+.heart-btn .ig-heart{width:25px;height:25px}
+.heart-btn.is-liked{background:#f9e7e8!important;border-color:#f1d4d7!important;color:#e34f63!important}
+.heart-btn.is-liked .ig-heart{fill:#e34f63;stroke:#e34f63}
+#dailyActivity{display:grid;grid-template-columns:1fr;gap:10px}
+#dailyActivity .activity-card{width:100%;min-height:88px;box-sizing:border-box;display:flex;align-items:center;gap:15px;padding:15px 17px;border:1px solid #ece9e2;border-radius:20px;background:#fffefa;box-shadow:0 3px 14px rgba(34,48,39,.035)}
+#dailyActivity .activity-symbol{width:58px;height:58px;flex:none;border-radius:17px;display:grid;place-items:center;background:#f8e9e9;color:#bd7880}
+#dailyActivity .activity-symbol .ig-heart{width:29px;height:29px;stroke-width:1.7}
+#dailyActivity .activity-copy{flex:1;min-width:0;font-size:14px;line-height:1.45;color:#30352f}
+#dailyActivity .activity-copy b{font-weight:800}
+#dailyActivity .activity-time{font-size:11px;letter-spacing:.15px;color:#92948d;white-space:nowrap}
+#dailyActivity .activity-received .activity-symbol{background:#e8eee5;color:#607c68}
+#dailyActivity .activity-received .activity-symbol .ig-heart{stroke:#607c68}
+.count-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:11px;font-size:10px;font-weight:800}
+.count-pill .ig-heart{width:15px;height:15px}
+.count-pill.count-mine{background:#f8e8e8;color:#b66d76}
+.count-pill.count-theirs{background:#e7eee5;color:#607c68}
+.stat-mine{background:#e7eee5!important}
+.stat-circle{background:#f2e9e6!important}
+#weeklyActivity .friend-card{background:#fffefa}
+@media(max-width:360px){#dailyActivity .activity-card{gap:10px;padding:12px}#dailyActivity .activity-symbol{width:49px;height:49px;border-radius:15px}#dailyActivity .activity-copy{font-size:12px}#dailyActivity .activity-time{font-size:9px}}
+
+
+/* Consistent heart mark and visible button contents across every screen */
+.ig-heart{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.heart-btn{font-size:0!important;min-width:44px;min-height:44px}
+.heart-btn .ig-heart{width:24px;height:24px}
+.heart-btn.is-liked,.heart-btn:disabled{background:#f8e8e9!important;border-color:#efd6d8!important;color:#d94d61!important;opacity:1!important}
+.heart-btn.is-liked .ig-heart,.heart-btn:disabled .ig-heart{fill:#d94d61;stroke:#d94d61}
+.circle-grid .heart-btn,.friend-grid .heart-btn{width:100%;height:42px;min-height:42px;display:grid;place-items:center;font-size:0!important}
+.circle-grid .heart-btn .ig-heart,.friend-grid .heart-btn .ig-heart{width:23px;height:23px}
+.detail-hero .heart-btn{font-size:0!important}
+.detail-hero .heart-btn .ig-heart{width:22px;height:22px}
+.heart-btn.glowing{box-shadow:none!important;filter:none!important}
+#dailyActivity .activity-symbol .ig-heart{width:29px;height:29px}
+#weeklyActivity .count-pill .ig-heart,.count-pill .ig-heart{width:15px;height:15px}
+
+
+/* Final UI correction: true Instagram-style heart, compact counts, equal cards */
+.ig-heart{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-icon .ig-heart{width:21px;height:21px}
+.bottom-nav button.active .nav-icon .ig-heart{stroke:var(--rose)}
+.friend-card{box-sizing:border-box}
+.circle-grid,.friend-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
+.circle-grid .friend-card{
+ min-width:0;min-height:0;height:100%;padding:11px;border-radius:18px;
+ display:flex;flex-direction:column;align-items:stretch;gap:10px;
+ background:#fffefa;border:1px solid #e9e7df;box-shadow:0 3px 12px rgba(34,48,39,.035)
+}
+.circle-grid .friend-open{width:100%;padding:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:stretch;gap:9px;text-align:left}
+.circle-grid .avatar{width:100%;aspect-ratio:1/1;height:auto;min-height:0;border-radius:13px;overflow:hidden;display:grid;place-items:center;font-size:25px}
+.circle-grid .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.circle-grid .friend-meta{width:100%;min-width:0;flex:1}
+.circle-grid .friend-name{display:block;font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.circle-grid .friend-handle{display:block;font-size:10px;margin-top:3px;color:#858a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.friend-counts{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:1px}
+.friend-count{min-width:0;min-height:36px;box-sizing:border-box;border-radius:10px;padding:6px 7px;display:flex;align-items:center;gap:5px}
+.friend-count .ig-heart{width:13px;height:13px;flex:none}
+.friend-count b{font-size:11px;font-weight:800}
+.friend-count small{font-size:7px;letter-spacing:.45px;font-weight:800;white-space:nowrap}
+.friend-count.theirs{background:#e9efe7;color:#5e7963}
+.friend-count.mine{background:#f8e9e9;color:#b76a74}
+.circle-grid .heart-btn{
+ align-self:center;width:100%;height:42px;min-height:42px;border-radius:12px;
+ border:1px solid #ead5d7;background:#fff7f7;color:#d94d61;
+ display:grid;place-items:center;box-shadow:none!important;font-size:0!important
+}
+.circle-grid .heart-btn .ig-heart{width:23px;height:23px}
+.circle-grid .heart-btn.is-liked,.circle-grid .heart-btn:disabled{background:#f9e7e8!important;color:#e34f63!important;border-color:#f0d2d6!important;opacity:1}
+.circle-grid .heart-btn.is-liked .ig-heart,.circle-grid .heart-btn:disabled .ig-heart{fill:#e34f63;stroke:#e34f63}
+.unavailable-note{font-size:9px;color:#92948d;padding:10px 0;text-align:center}
+#home .stats,#home .section-row,#home #homeRecent{display:none!important}
+#dailyActivity{display:grid;grid-template-columns:1fr;gap:10px}
+#dailyActivity .activity-card{min-height:88px;box-sizing:border-box;display:flex;align-items:center;gap:15px;padding:15px 17px;border:1px solid #ece9e2;border-radius:20px;background:#fffefa;box-shadow:0 3px 14px rgba(34,48,39,.035)}
+#dailyActivity .activity-symbol{width:58px;height:58px;flex:none;border-radius:17px;display:grid;place-items:center;background:#f8e9e9;color:#bd7880}
+#dailyActivity .activity-symbol .ig-heart{width:28px;height:28px}
+#dailyActivity .activity-copy{flex:1;min-width:0;font-size:14px;line-height:1.45;color:#30352f}
+#dailyActivity .activity-time{font-size:10px;color:#92948d;white-space:nowrap}
+#dailyActivity .activity-received .activity-symbol{background:#e8eee5;color:#607c68}
+@media(max-width:360px){.circle-grid{gap:8px}.circle-grid .friend-card{padding:9px}.friend-count{gap:3px;padding:5px}.friend-count small{font-size:6px}}
+
+
+/* Clean final pass — remove decorative heart and make every tap control explicit. */
+.welcome:after{display:none!important;content:none!important}
+.welcome{margin-top:12px;padding:25px 22px 21px;min-height:0}
+.home-circle-link{width:100%;height:52px;margin-top:14px;padding:0 17px;border:1px solid #e4e4dc;border-radius:14px;background:#fffefa;color:#263c31;display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:1px}
+.home-circle-link span{font-size:17px;color:#bd7880}
+.circle-grid{grid-auto-rows:1fr;align-items:stretch;gap:12px}
+.circle-grid .friend-card{height:100%;min-height:0;padding:11px;gap:10px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.circle-grid .friend-open{flex:1 0 auto;min-height:0}
+.circle-grid .avatar{aspect-ratio:1/1;height:auto;width:100%;border-radius:13px}
+.circle-grid .friend-meta{flex:none}
+.friend-counts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;width:100%;margin:0}
+.friend-count{min-width:0;height:36px;padding:5px 6px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:10px;white-space:nowrap}
+.friend-count .ig-heart{width:14px;height:14px;flex:none}
+.friend-count b{font-size:11px;line-height:1}
+.friend-count small{font-size:7px;letter-spacing:.25px;line-height:1;white-space:nowrap}
+.friend-count.theirs{background:#e8eee5;color:#607c68}
+.friend-count.mine{background:#f8e8e8;color:#b96d76}
+.circle-grid .heart-btn.circle-tap{
+ width:100%;height:43px;min-height:43px;padding:0 13px;border:0;border-radius:11px;
+ background:#e8eee5;color:#526e59;display:flex;align-items:center;justify-content:flex-start;gap:9px;
+ font-size:11px!important;font-weight:800;letter-spacing:.5px;box-shadow:none!important
+}
+.circle-grid .heart-btn.circle-tap .ig-heart{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.circle-grid .heart-btn.circle-tap.is-liked,
+.circle-grid .heart-btn.circle-tap:disabled{background:#f8e8e8!important;color:#c65363!important;border:0!important;opacity:1!important}
+.circle-grid .heart-btn.circle-tap.is-liked .ig-heart,
+.circle-grid .heart-btn.circle-tap:disabled .ig-heart{fill:#c65363;stroke:#c65363}
+.detail-hero .heart-btn.detail-tap{width:100%;height:48px;min-height:48px;padding:0 15px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:10px!important}
+.detail-hero .heart-btn.detail-tap .ig-heart{width:20px;height:20px}
+.detail-hero .heart-btn.detail-tap span{font-size:10px;font-weight:800;letter-spacing:.8px}
+.bottom-nav .nav-icon .ig-heart{width:21px;height:21px}
+@media(max-width:360px){
+ .friend-count{gap:3px;padding:5px 4px}
+ .friend-count small{font-size:6px}
+ .circle-grid .friend-card{padding:9px}
+}
+
+
+/* Home: special person feature, no empty decorative CTA */
+.home-circle-link{display:none!important}
+.special-section{margin:28px 0 30px}
+.special-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.special-heading h2{font:800 22px/1.1 Manrope;letter-spacing:-.8px;margin:5px 0 0}
+.special-mark{font:700 11px Manrope;letter-spacing:1px;color:#b77a80}
+.special-entry{height:52px;display:flex;align-items:center;gap:9px;padding:0 9px 0 15px;background:#fffefa;border:1px solid #e6e4dc;border-radius:14px}
+.special-entry .at-sign{font:700 15px Manrope;color:#b77a80}
+.special-entry input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#263c31;font-size:13px}
+.special-entry input::placeholder{color:#a2a39c}
+.special-entry button{height:35px;padding:0 16px;border:0;border-radius:10px;background:#263c31;color:white;font-size:9px;font-weight:800;letter-spacing:1px}
+.special-hint{font-size:10px;color:#898d84;line-height:1.5;margin:9px 2px 13px}
+.special-person-slot:empty{display:none}
+.special-empty{padding:19px 16px;border:1px dashed #dcded5;border-radius:15px;color:#92968d;font-size:11px;background:#ffffff70}
+.special-person-card{display:grid;grid-template-columns:94px minmax(0,1fr);gap:13px;align-items:center;padding:12px;background:#fffefa;border:1px solid #e8e6de;border-radius:17px;box-shadow:0 4px 15px #263c3108}
+.special-person-card .avatar{width:94px;height:112px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font:800 24px Manrope}
+.special-person-card .avatar img{width:100%;height:100%;object-fit:cover}
+.special-person-card .friend-name{display:block;font:800 14px Manrope;margin-bottom:3px}
+.special-person-card .friend-handle{font-size:10px;color:#888d84}
+.special-person-card .special-counts{display:flex;gap:7px;margin:12px 0}
+.special-person-card .special-count{display:flex;align-items:center;gap:5px;padding:7px 8px;border-radius:9px;font-size:10px;font-weight:800}
+.special-person-card .special-count.theirs{background:#e8eee5;color:#607c68}
+.special-person-card .special-count.mine{background:#f8e8e8;color:#b96d76}
+.special-person-card .special-count .ig-heart{width:14px;height:14px}
+.special-person-card .heart-btn{height:38px;min-height:38px;width:100%;border:0;border-radius:10px;background:#e8eee5;color:#526e59;display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px!important;font-weight:800;letter-spacing:.5px}
+.special-person-card .heart-btn .ig-heart{width:18px;height:18px}
+.special-person-card .heart-btn:disabled{background:#f8e8e8!important;color:#c65363!important}
+@media(max-width:360px){.special-person-card{grid-template-columns:82px minmax(0,1fr);gap:10px}.special-person-card .avatar{width:82px;height:104px}.special-person-card .special-count{padding:6px}}
+\n
+/* Card layout inspired by the supplied hand-drawn reference: portrait, identity, two number tiles and one clear heart action. */
+.circle-grid,.friend-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
+.circle-grid .friend-card{padding:11px;border-radius:18px;gap:10px;min-height:0}
+.circle-grid .friend-open{gap:9px}
+.circle-grid .avatar{aspect-ratio:1/1;width:100%;height:auto;border-radius:13px}
+.circle-grid .friend-meta{flex:none}
+.friend-actions-row{display:flex;align-items:center;gap:7px;width:100%;margin-top:auto}
+.friend-remove-inline{align-self:stretch;width:100%;min-height:30px;margin-top:1px;border:1px solid #eee4e1;border-radius:9px;background:#fffaf8;color:#a96b70;font-size:8px;font-weight:800;letter-spacing:1px}
+.friend-remove-inline:active{background:#f8e9e8}
+
+.friend-counts{display:flex;gap:6px;flex:1;min-width:0;margin:0}
+.friend-count{width:34px;height:32px;min-height:32px;flex:0 0 34px;padding:0;border-radius:9px;display:grid;place-items:center;font:800 12px Manrope}
+.friend-count.theirs{background:#e8eee5;color:#607c68}
+.friend-count.mine{background:#f8e8e8;color:#b96d76}
+.circle-grid .heart-btn.circle-tap{width:auto;min-width:48px;height:38px;min-height:38px;flex:1;padding:0;border:0;border-radius:10px;background:#e8eee5;color:#526e59;display:grid;place-items:center}
+.circle-grid .heart-btn.circle-tap .ig-heart{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.circle-grid .heart-btn.circle-tap:disabled{background:#f8e8e8!important;color:#c65363!important}
+.circle-grid .heart-btn.circle-tap:disabled .ig-heart{fill:#c65363;stroke:#c65363}
+.special-person-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:13px;padding:12px;border-radius:18px;align-items:stretch}
+.special-person-card .avatar{width:100%;height:auto;min-height:164px;aspect-ratio:1/1;border-radius:13px}
+.special-person-card>div:last-child{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.special-person-card .special-counts{display:flex;gap:7px;margin:12px 0 10px}
+.special-person-card .special-count{flex:1;min-width:0;height:34px;padding:0;display:grid;place-items:center;border-radius:9px;font:800 12px Manrope}
+.special-person-card .special-count .ig-heart{display:none}
+.special-actions-row{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:2px}
+.special-person-card .heart-btn{width:100%;min-width:0;flex:0 0 42px;height:42px;min-height:42px;padding:0;border-radius:10px;background:#e8eee5;color:#526e59;display:grid;place-items:center}
+.special-person-card .heart-btn .ig-heart{width:24px;height:24px}
+.special-person-card .heart-btn:disabled{background:#f8e8e8!important;color:#c65363!important}
+.special-person-card .special-actions-row .special-hint{font-size:10px;line-height:1.4}
+/* Activity notification controls */
+.activity-clear-all{border:0;background:transparent;color:var(--rose);font:800 9px var(--display);letter-spacing:.7px;padding:8px 0}
+#dailyActivity .activity-card{position:relative;padding-right:42px}
+.activity-dismiss{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:27px;height:27px;border:1px solid var(--line);border-radius:9px;background:#fffefa;color:#92968d;font-size:16px;line-height:1;display:grid;place-items:center}
+.activity-dismiss:active{background:var(--rose-pale);color:var(--rose)}
+.weekly-person-card{padding:11px;border-radius:18px;gap:9px;min-height:0}
+.weekly-person-card .friend-open{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:0;border:0;background:transparent;text-align:left}
+.weekly-person-card .avatar{width:100%;height:auto;aspect-ratio:1/1;border-radius:13px}
+.weekly-person-card .friend-meta{width:100%;min-width:0}
+.weekly-count{height:32px;min-width:36px;align-self:flex-start;padding:0 13px;border-radius:9px;display:grid;place-items:center;font:800 12px Manrope}
+.weekly-count.count-theirs{background:#e8eee5;color:#607c68}
+.weekly-count.count-mine{background:#f8e8e8;color:#b96d76}
+@media(max-width:360px){.friend-count{width:30px;flex-basis:30px}.friend-actions-row{gap:5px}.circle-grid .heart-btn.circle-tap{min-width:42px}.special-person-card{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:9px;padding:10px}.special-person-card .avatar{min-height:138px}.special-person-card .special-count{height:30px}}
+.request-list{display:grid;gap:9px;margin:0 0 18px}.request-card{display:flex;align-items:center;gap:11px;padding:12px;background:#fffefa;border:1px solid #e8e6de;border-radius:15px}.request-card .avatar{width:48px;height:48px;flex:0 0 48px;border-radius:11px}.request-copy{flex:1;min-width:0}.request-copy strong{display:block;font-size:13px}.request-copy span{display:block;color:#898d85;font-size:11px;margin-top:3px}.request-actions{display:flex;gap:6px}.request-actions button{border:0;border-radius:9px;padding:9px 10px;font:800 9px Manrope;letter-spacing:.4px}.request-actions .accept{background:#263f33;color:white}.request-actions .decline{background:#f5e8e8;color:#a96b73}.request-status{font-size:10px;color:#858a81;margin:0 0 14px}
+
+
+
+/* Final requested alignment fixes — visual-only; no data or feature logic changed. */
+.circle-grid .heart-btn.circle-tap{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  justify-items:center!important;
+  text-align:center!important;
+  padding:0!important;
+  line-height:1!important;
+}
+.circle-grid .heart-btn.circle-tap .ig-heart{
+  display:block!important;
+  margin:0 auto!important;
+  flex:0 0 22px!important;
+}
+/* Only the seven-day activity count tiles become full-width; height stays unchanged. */
+#weeklyActivity .weekly-person-card .weekly-count{
+  width:100%!important;
+  min-width:0!important;
+  height:32px!important;
+  min-height:32px!important;
+  box-sizing:border-box!important;
+  align-self:stretch!important;
+  padding:0!important;
+}
+
+
+.request-badge{display:inline-grid;place-items:center;position:absolute;margin:-7px 0 0 5px;min-width:15px;height:15px;padding:0 4px;border-radius:20px;background:var(--rose);color:#fff;font:800 8px var(--display);font-style:normal}
+.nav-icon{position:relative}.requests-nav{width:58px!important}.request-pending{font:800 8px var(--display);letter-spacing:.8px;color:var(--rose);padding:8px}
+.special-person-card .special-actions-row{align-items:stretch}.special-person-card .special-heart{width:100%;min-height:42px;height:42px;display:grid;place-items:center;margin-top:2px}.special-person-card .special-heart .ig-heart{width:24px;height:24px}
+@media(max-width:360px){.bottom-nav{padding-left:7px;padding-right:7px}.bottom-nav button{width:52px;font-size:7px}.requests-nav{width:52px!important}}
+/* Preserve requested interaction alignment across the complete app. */
+.circle-grid .heart-btn.circle-tap{display:grid!important;place-items:center!important;justify-content:center!important;}
+.special-person-card .special-heart{display:grid!important;place-items:center!important;justify-content:center!important;}
+#weeklyActivity .weekly-count{display:grid!important;place-items:center!important;width:100%!important;height:32px!important;min-height:32px!important;}
+
+/* Requested typography and unseen-activity indicator. */
+.activity-badge{position:absolute;top:-3px;right:-5px;width:8px;height:8px;border-radius:50%;background:var(--rose);border:1.5px solid var(--white)}
+#circle .page-title em{font:inherit;font-style:normal;color:var(--rose);letter-spacing:inherit}
+#requests .empty strong,#activity .empty strong{font:700 15px var(--display);letter-spacing:-.25px}
+#activity .page-title em,#requests .page-title em{font:inherit;font-style:normal}
+#weeklyActivity .weekly-counts{display:flex;gap:7px;width:100%;}
+#weeklyActivity .weekly-counts .weekly-count{flex:1;min-width:0;width:auto!important;align-self:stretch!important;padding:0 6px!important;text-align:center}
+#weeklyActivity .weekly-count-label{font:700 8px var(--display);letter-spacing:.35px;display:block;margin-top:2px;opacity:.8}
+
+
+.avatar-link{border:0;padding:0;overflow:hidden;cursor:pointer}.avatar-link img,.profile-person .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.profile-person .avatar{overflow:hidden}.swatch{cursor:pointer}.swatch.selected{outline:2px solid var(--forest);outline-offset:3px}.friend-remove{width:100%;margin-top:18px;border:1px solid #e8c9c9;border-radius:12px;background:#fff8f7;color:#a6535d;min-height:45px;font-size:10px;font-weight:800;letter-spacing:.8px}.profile-save-note{font-size:10px;color:var(--muted);margin:8px 0 12px}.photo-adjust{display:block;margin-top:14px}.photo-preview-frame{position:relative;width:min(100%,320px);aspect-ratio:1/1;margin:0 auto;border-radius:50%;overflow:hidden;background:#e3e9d8;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.photo-preview-frame:active{cursor:grabbing}.photo-preview-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.15%,rgba(255,255,255,.7) 33.33%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.7) 66.67%,transparent 66.85%),linear-gradient(0deg,transparent 33.15%,rgba(255,255,255,.7) 33.33%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.7) 66.67%,transparent 66.85%)}.photo-preview-frame img{position:absolute;display:block;max-width:none;max-height:none;width:auto;height:auto;object-fit:fill;transform:none;transform-origin:top left;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}.photo-crop-help{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px;text-align:center}
+
+
+/* Special person: use the same vertical card structure as Circle cards on iPad and desktop.
+   Mobile rules remain untouched. */
+@media (min-width: 600px) {
+  #specialPersonCard {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 260px)) !important;
+    justify-content: start !important;
+    align-items: start !important;
+    gap: 12px;
+  }
+
+  #specialPersonCard .special-person-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 260px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    gap: 10px !important;
+    padding: 11px !important;
+    box-sizing: border-box !important;
+  }
+
+  #specialPersonCard .special-person-card > .avatar {
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    flex: none !important;
+    overflow: hidden !important;
+    border-radius: 13px !important;
+  }
+
+  #specialPersonCard .special-person-card > .avatar img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  #specialPersonCard .special-person-card > div:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #specialPersonCard .special-person-card .friend-name {
+    display: block !important;
+    margin: 0 0 3px !important;
+  }
+
+  #specialPersonCard .special-person-card .friend-handle {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  #specialPersonCard .special-person-card .special-counts {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+    width: 100% !important;
+    margin: 12px 0 8px !important;
+  }
+
+  #specialPersonCard .special-person-card .special-count {
+    display: grid !important;
+    place-items: center !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 32px !important;
+    padding: 0 !important;
+  }
+
+  #specialPersonCard .special-person-card .special-heart {
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+
+/* Friendship archive additions — restrained, existing Remember palette */
+#detailContent .panel{background:var(--white);border:1px solid var(--line);border-radius:16px}
+#detailContent textarea{font:inherit;color:var(--ink);background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:12px;box-sizing:border-box;resize:vertical}
+#detailContent input[type=file]{font-size:11px;max-width:100%}
+#detailContent .stats{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+
+
+/* Super Heart activity treatment: a restrained rose-gold pulse on the nav icon. */
+.bottom-nav #activityNavButton .nav-icon{isolation:isolate}
+.bottom-nav #activityNavButton.has-super-heart .nav-icon:after{content:"";position:absolute;inset:-7px;border:1px solid rgba(190,112,124,.42);border-radius:50%;opacity:0;animation:superHeartHalo 2.2s ease-out infinite;pointer-events:none}
+.bottom-nav #activityNavButton.has-super-heart .ig-heart{stroke:#bd7880;fill:rgba(189,120,128,.16);transform-origin:50% 55%;animation:superHeartNav 1.8s ease-in-out infinite;filter:drop-shadow(0 1px 4px rgba(189,120,128,.25))}
+.bottom-nav #activityNavButton.has-super-heart .activity-badge{width:9px;height:9px;background:#bd7880;box-shadow:0 0 0 3px rgba(189,120,128,.12)}
+@keyframes superHeartNav{0%,100%{transform:scale(1)}45%{transform:scale(1.16)}65%{transform:scale(1.07)}}
+@keyframes superHeartHalo{0%{transform:scale(.72);opacity:0}28%{opacity:.75}100%{transform:scale(1.5);opacity:0}}
+.activity-super-heart{border-color:rgba(189,120,128,.32)!important;background:linear-gradient(110deg,#fffefa,#fff8f7)!important}
+#dailyActivity .super-heart-symbol{position:relative;background:#f8e6e8!important;color:#b96d79!important}
+#dailyActivity .super-heart-symbol .ig-heart{fill:rgba(189,109,121,.13);stroke:#b96d79!important;filter:drop-shadow(0 2px 5px rgba(189,109,121,.18))}
+.super-heart-caption{position:absolute;bottom:-5px;right:-7px;padding:3px 5px;border-radius:5px;background:#b96d79;color:white;font:800 6px var(--display);letter-spacing:.45px}
+@media(prefers-reduced-motion:reduce){.bottom-nav #activityNavButton.has-super-heart .ig-heart,.bottom-nav #activityNavButton.has-super-heart .nav-icon:after{animation:none}}
+
+/* Birthday celebration: warm gold, separate from the rose Super Heart treatment. */
+.birthday-detail-card{display:flex;align-items:center;gap:13px;margin:0 0 17px;padding:14px 17px;border:1px solid rgba(190,151,67,.38);border-radius:16px;background:linear-gradient(115deg,#fff9e9,#f5e8c7);color:#70531c;box-shadow:0 5px 18px rgba(160,125,48,.08)}
+.birthday-detail-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#f5e4aa,#d6b45e);color:#72531b;font-size:23px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.birthday-detail-card small{display:block;font-size:8px;letter-spacing:1.5px;font-weight:800;opacity:.7}.birthday-detail-card strong{display:block;margin-top:3px;font-size:16px}
+.birthday-card{border-color:rgba(190,151,67,.55)!important;background:linear-gradient(112deg,#fffaf0,#f5e7bf 55%,#fffaf0)!important;box-shadow:0 8px 24px rgba(166,126,39,.12)}
+.birthday-wish-card{border-color:#ead9a7!important;background:linear-gradient(115deg,#fffdf5,#fbf0d5)!important;position:relative;overflow:hidden}.birthday-wish-card .activity-copy strong{display:block;color:#795b22}.birthday-wish-btn{display:block;margin-top:9px;border:1px solid #d9bd76;border-radius:10px;background:linear-gradient(120deg,#fff8df,#eed99c);color:#74551d;padding:9px 12px;font-size:9px;font-weight:800;letter-spacing:.6px}.birthday-wish-card .activity-symbol{background:linear-gradient(145deg,#f8e9b9,#dfc16f);color:#795b22}.wish-spark{position:fixed;z-index:40;pointer-events:none;font-size:18px;animation:wishFloat 1.8s ease-out forwards}@keyframes wishFloat{0%{opacity:0;transform:translateY(10px) scale(.5) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-115px) scale(1.2) rotate(28deg)}}.birthday-symbol{display:grid;place-items:center;background:linear-gradient(145deg,#f6e6b6,#d6b45e)!important;color:#77571c!important;font-size:25px;text-shadow:0 1px 5px rgba(255,255,255,.7)}
+.bottom-nav #activityNavButton.has-birthday .nav-icon:after{content:"";position:absolute;inset:-8px;border:1px solid rgba(194,153,59,.62);border-radius:50%;animation:birthdayHalo 2.3s ease-out infinite;pointer-events:none}
+.bottom-nav #activityNavButton.has-birthday .ig-heart{stroke:#b38a32;fill:rgba(211,177,91,.25);filter:drop-shadow(0 0 5px rgba(196,153,56,.55));animation:birthdayGlow 1.9s ease-in-out infinite}
+.bottom-nav #activityNavButton.has-birthday .activity-badge{background:#c49a3c;box-shadow:0 0 0 3px rgba(196,154,60,.18)}
+@keyframes birthdayGlow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(196,153,56,.3))}50%{transform:scale(1.15);filter:drop-shadow(0 0 7px rgba(196,153,56,.8))}}
+@keyframes birthdayHalo{0%{transform:scale(.72);opacity:0}30%{opacity:.8}100%{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bottom-nav #activityNavButton.has-birthday .ig-heart,.bottom-nav #activityNavButton.has-birthday .nav-icon:after{animation:none}}
+</style>
+<style>
+/* Compact permanent heart history: daily, monthly and yearly totals only. */
+.history-period{margin:8px 0;border:1px solid var(--line);border-radius:15px;background:var(--white);overflow:hidden}
+.history-period summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;font:800 12px var(--display);color:var(--ink)}
+.history-period summary::-webkit-details-marker{display:none}
+.history-period summary:after{content:'+';color:var(--rose);font-size:18px;margin-left:10px}
+.history-period[open] summary:after{content:'−'}
+.history-period summary span{margin-left:auto;margin-right:10px;color:var(--muted);font:600 10px var(--sans)}
+.history-rows{display:grid;gap:7px;padding:0 9px 9px}
+.history-rows .activity-card{padding:10px 12px;border-radius:12px}
+.history-switch{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
+.history-switch button{appearance:none;border:1px solid var(--line);background:var(--white);color:var(--muted);border-radius:999px;padding:9px 15px;font:700 11px var(--sans);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.history-switch button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.history-panel[hidden]{display:none!important}
+.history-panel{display:grid;gap:7px}
+.history-panel .activity-card{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+@media(min-width:1024px){.history-panel{max-width:760px}.history-panel .activity-card{max-width:none}}
+
+/* Super Hearts: sender hold preview + receiver-side floating splash. */
+#heartSplashLayer{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.super-heart{position:absolute;bottom:8vh;left:var(--x);font-size:var(--size);line-height:1;color:#df7180;text-shadow:0 5px 18px #d66c7a55;animation:superHeartFly var(--duration) cubic-bezier(.18,.7,.25,1) forwards;will-change:transform,opacity}
+.super-heart:nth-child(3n){color:#c65f73}.super-heart:nth-child(3n+1){color:#e99aa0}
+@keyframes superHeartFly{0%{opacity:0;transform:translate3d(0,15px,0) scale(.45) rotate(-12deg)}12%{opacity:1}70%{opacity:.95}100%{opacity:0;transform:translate3d(var(--drift),-78vh,0) scale(1.15) rotate(var(--spin))}}
+.heart-btn.is-holding{transform:scale(1.08)!important;background:#f8e4e6!important;color:#d94d61!important;box-shadow:0 0 0 7px #e9a2aa2b!important}
+.heart-btn.is-super-ready{background:#f4dfe2!important;color:#c13e58!important;box-shadow:0 0 0 5px #e9a2aa33!important}
+.super-heart-burst{position:fixed;inset:0;z-index:61;pointer-events:none;overflow:hidden}
+.super-heart-label{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:9px 15px;border-radius:999px;background:#fffefaed;color:#b84e60;font:800 10px var(--display);letter-spacing:1.4px;box-shadow:0 8px 24px #9a526022;animation:superLabel .9s ease forwards}
+@keyframes superLabel{0%{opacity:0;scale:.8}20%{opacity:1;scale:1}100%{opacity:0;scale:1.08;translate:0 -24px}}
+</style>
+
+<style>
+/* Profile overview with an intentional, on-demand edit sheet. */
+.profile-avatar-wrap{position:relative;flex:none;width:69px;height:69px}
+.profile-avatar-wrap #profileAvatar{width:69px;height:69px;border:4px solid var(--paper);border-radius:22px;font-size:20px;overflow:hidden}
+.profile-edit-trigger{position:absolute;right:-5px;bottom:-5px;width:29px;height:29px;border:2px solid var(--paper);border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:15px;line-height:1;box-shadow:0 3px 10px #263c3128}
+.profile-summary-panel{padding:17px}.profile-summary-row{display:flex;align-items:center;justify-content:space-between;font:800 13px var(--display)}
+.profile-summary-panel p{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.profile-edit-overlay{z-index:22;align-items:center;padding:14px}
+.profile-edit-sheet{width:min(560px,100%);max-height:min(90dvh,900px);overflow:auto;border-radius:24px;padding:22px 18px max(22px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.profile-edit-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.profile-edit-heading h3{margin:0 0 4px}.profile-edit-heading p{margin:0!important}
+.profile-edit-close{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);font-size:22px;line-height:1}
+.profile-edit-sheet .panel{margin:10px 0;padding:15px}
+.profile-edit-sheet .photo-preview-frame{width:min(100%,280px)}
+@media(min-width:600px){.profile-avatar-wrap,.profile-avatar-wrap #profileAvatar{width:84px;height:84px}.profile-avatar-wrap #profileAvatar{border-radius:25px}.profile-edit-sheet{padding:28px}}
+</style>
+
+</head>
+<body>
+<div class="app">
+<section id="auth" class="auth-screen">
+ <div class="auth-inner">
+  <div class="brand">remember<span>.</span></div><div class="kicker">A SOFTER WAY TO STAY CLOSE</div>
+  <div id="loginView">
+   <h1 class="auth-title">Some people<br>stay with us.</h1><div class="script">Let them know.</div>
+   <p class="auth-copy">A small place for your favourite people, and the little reminders that say you care.</p>
+   <form id="loginForm">
+    <div class="field"><label for="loginUsername">USERNAME</label><input id="loginUsername" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="your.username" required></div>
+    <div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+    <button class="primary" type="submit">SIGN IN <span style="float:right">↗</span></button>
+   </form>
+   <div class="auth-switch">New around here? <button class="text-button" type="button" data-action="show-signup">Create an account</button></div>
+  </div>
+  <div id="signupView" class="hidden">
+   <h1 class="auth-title">A place for<br>your people.</h1><div class="script">Make it yours.</div>
+   <p class="auth-copy">Choose a username and password. Your username is all you need to sign in.</p>
+   <form id="signupForm">
+    <div class="field"><label for="newName">YOUR NAME</label><input id="newName" maxlength="24" autocomplete="name" placeholder="How should we call you?" required></div>
+    <div class="field"><label for="newUsername">USERNAME</label><input id="newUsername" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="lowercase.username" required><div class="hint">3–20 characters · lowercase letters, numbers, periods and underscores only.</div></div>
+    <div class="field"><label for="newPassword">PASSWORD</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></div>
+    <div class="field"><label for="confirmPassword">CONFIRM PASSWORD</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Enter it one more time" required></div>
+    <button class="primary" type="submit">CREATE MY ACCOUNT <span style="float:right">↗</span></button>
+   </form>
+   <div class="auth-switch">Already have an account? <button class="text-button" type="button" data-action="show-login">Sign in</button></div>
+  </div>
+  <div class="auth-foot">Your username is your little address here. Keep it simple, keep it yours.</div>
+ </div>
+</section>
+
+<section id="home" class="screen">
+ <header class="topbar"><div class="brand">remember<span>.</span></div><button type="button" class="avatar-mini" id="homeAvatar" data-action="go-profile" aria-label="Open your profile">A</button></header>
+ <div class="welcome"><h1 id="greeting">Good to see you.</h1><p>For the people who cross your mind, even when life gets busy.</p><div class="welcome-foot"><div><div class="code-label">YOUR USERNAME</div><div class="code-value" id="homeUsername">@yourname</div></div><button class="copy-btn" data-action="copy-username">COPY USERNAME ↗</button></div></div>
+ <section class="special-section">
+  <div class="special-heading"><div><div class="eyebrow">A LITTLE EXTRA LOVE</div><h2>Special person</h2></div><span class="special-mark">01</span></div>
+  <div class="special-entry"><span class="at-sign">@</span><input id="specialUsername" placeholder="Enter username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20"><button type="button" data-action="set-special">SET</button></div>
+  <p class="special-hint">Choose one person to keep close at the top of your home.</p>
+  <div id="specialPersonCard" class="special-person-slot"><div class="special-empty">Your chosen person will appear here.</div></div>
+ </section>
+
+</section>
+
+<section id="circle" class="screen">
+ <header class="topbar"><div class="brand">remember<span>.</span></div><button type="button" class="avatar-mini" id="circleAvatar" data-action="go-profile" aria-label="Open your profile">A</button></header>
+ <div class="page-head"><div class="eyebrow">THE PEOPLE WHO MATTER</div><h1 class="page-title">Your circle<span>.</span> <em>and all your favourites</em></h1><p class="lede">Find your people by their unique username.</p></div>
+ <button class="primary" data-action="open-add" style="margin-bottom:16px">＋ &nbsp; ADD SOMEONE TO YOUR CIRCLE</button>
+ <input id="friendSearch" class="search" placeholder="Search your people…" autocomplete="off">
+ <div class="section-row" style="margin-top:18px"><h2>Your people</h2><span class="hint">YOUR CIRCLE</span></div><div id="circleFriends" class="friend-list circle-grid"></div>
+</section>
+
+<section id="requests" class="screen">
+ <header class="topbar"><div class="brand">remember<span>.</span></div><button type="button" class="avatar-mini" id="requestsAvatar" data-action="go-profile" aria-label="Open your profile">A</button></header>
+ <div class="page-head"><div class="eyebrow">MAKE IT MUTUAL</div><h1 class="page-title">Friend requests<span>.</span></h1><p class="lede">People can join your circle only when you say yes.</p></div>
+ <div id="requestsPageSection"></div>
+</section>
+
+<section id="activity" class="screen">
+ <header class="topbar"><div class="brand">remember<span>.</span></div><button type="button" class="avatar-mini" id="activityAvatar" data-action="go-profile" aria-label="Open your profile">A</button></header>
+ <div class="page-head"><div class="eyebrow">THE LITTLE THINGS ADD UP</div><h1 class="page-title">Your activity<span>.</span></h1><p class="lede">A quiet record of the hearts you've sent and the ones you've received.</p></div>
+ <div class="section-row"><h2>Today · last 24 hours</h2><div style="display:flex;align-items:center;gap:12px"><span id="activityCount" class="hint"></span><button class="activity-clear-all" data-action="clear-activity">CLEAR ALL</button></div></div><div id="dailyActivity" class="friend-grid"></div>
+</section>
+
+<section id="profile" class="screen">
+ <header class="topbar"><div class="brand">remember<span>.</span></div><button type="button" class="avatar-mini" id="profileTopAvatar" data-action="go-profile" aria-label="Your profile">A</button></header>
+ <div class="profile-person" style="margin-top:22px"><div class="profile-avatar-wrap"><div class="avatar" id="profileAvatar">A</div><button type="button" class="profile-edit-trigger" data-action="open-profile-photo" aria-label="Edit profile photo" title="Edit profile photo">✎</button></div><div><h2 id="profileName">Your name</h2><p id="profileUsername">@username</p></div></div>
+ <div class="stats"><div class="stat"><strong id="profileSent">0</strong><span>HEARTS SENT</span></div><div class="stat"><strong id="profileFriends">0</strong><span>FRIENDS</span></div></div>
+ <div class="section-row"><h2>Make it yours</h2><span class="hint">YOUR PROFILE</span></div>
+ <div class="panel profile-summary-panel"><div class="profile-summary-row"><span>Personal details</span><button type="button" class="text-button" data-action="open-personal-details">EDIT <span aria-hidden="true">↗</span></button></div><p>Update your display name and username.</p></div>
+ <button class="secondary" data-action="logout" style="margin-top:18px">SIGN OUT</button>
+</section>
+
+<section id="detail" class="screen">
+ <div class="detail-back"><button class="back-btn" data-action="back-circle" aria-label="Back">←</button><span class="eyebrow">YOUR PERSON</span></div><div id="detailContent"></div>
+</section>
+
+<nav id="nav" class="bottom-nav hidden">
+ <button class="active" data-page="home" data-action="go-home"><span class="nav-icon">⌂</span>HOME</button>
+ <button data-page="circle" data-action="go-circle"><span class="nav-icon">◎</span>CIRCLE</button>
+ <button data-page="requests" data-action="go-requests" class="requests-nav"><span class="nav-icon">＋<i id="requestBadge" class="request-badge hidden">0</i></span>REQUESTS</button>
+ <button id="activityNavButton" data-page="activity" data-action="go-activity"><span class="nav-icon"><svg class="ig-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><i id="activityBadge" class="activity-badge hidden" aria-label="Unseen activity"></i></span>ACTIVITY</button>
+ <button data-page="profile" data-action="go-profile"><span class="nav-icon">○</span>PROFILE</button>
+</nav>
+</div>
+
+<div class="overlay profile-edit-overlay" id="profileEditOverlay" aria-hidden="true">
+ <div class="sheet profile-edit-sheet" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle">
+  <div class="profile-edit-heading"><div><h3 id="profileEditTitle">Your profile</h3><p>Make a little change whenever you need.</p></div><button type="button" class="profile-edit-close" data-action="close-profile-edit" aria-label="Close profile editor">×</button></div>
+  <div class="panel" id="personalDetailsPanel"><h3>Personal details</h3><div class="field"><label for="editName">DISPLAY NAME · 2 CHANGES PER MONTH</label><input id="editName" maxlength="24"></div><div id="nameLimit" class="hint"></div><div class="field"><label for="editUsername">USERNAME · 2 CHANGES PER MONTH</label><input id="editUsername" maxlength="20" autocapitalize="none" spellcheck="false"></div><div id="usernameLimit" class="hint"></div><div class="field"><label for="editBirthday">BIRTHDAY · DAY &amp; MONTH ONLY</label><input id="editBirthday" type="text" inputmode="numeric" maxlength="5" placeholder="DD-MM" autocomplete="bday" aria-describedby="birthdayHint"></div><div id="birthdayHint" class="hint">Enter day and month only, for example 06-12. No year is stored.</div><div class="field"><label for="editGender">GENDER</label><div class="gender-picker"><select id="editGender" class="gender-select" aria-hidden="true" tabindex="-1"><option value=""> </option><option value="M">M</option><option value="F">F</option></select><button type="button" class="gender-trigger" id="genderTrigger" aria-haspopup="listbox" aria-expanded="false">Select</button><div class="gender-menu" id="genderMenu" role="listbox" aria-label="Gender" hidden><button type="button" class="gender-option" data-gender-value="M" role="option" aria-selected="false">M</button><button type="button" class="gender-option" data-gender-value="F" role="option" aria-selected="false">F</button></div></div></div></div>
+  <div class="panel" id="profilePhotoPanel"><h3>Profile photo</h3><div class="field"><label for="profilePhotoFile">UPLOAD A PHOTO</label><input id="profilePhotoFile" type="file" accept="image/*"></div><div class="photo-adjust"><div class="photo-preview-frame" id="photoCropFrame" aria-label="Drag to reposition photo; pinch to zoom"><img id="photoCropPreview" alt="Profile photo preview" draggable="false"></div><div class="photo-crop-help">Drag with one finger to reposition · Pinch with two fingers to zoom.<br>Nothing is uploaded until you press Save Profile.</div></div></div>
+  <button class="primary" data-action="save-profile">SAVE CHANGES</button>
+ </div>
+</div>
+<div class="overlay" id="addOverlay">
+ <div class="sheet"><h3>Make room for one more.</h3><p>Send a friend request. They will appear in your circle only after they accept.</p><div class="field"><label for="addUsername">FRIEND'S USERNAME</label><input id="addUsername" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="their.username"></div><div class="sheet-actions"><button class="secondary" data-action="close-add">CANCEL</button><button class="primary" data-action="add-friend">SEND REQUEST</button></div></div>
+</div>
+<div id="heartSplashLayer" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const SUPABASE_URL='https://cwebavqmvnjlvhcatfgc.supabase.co';
+const SUPABASE_KEY='sb_publishable_Hr0MCPuwxFkogjM8-ZwhBA_HhppbQGS';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const tones=['#e3e9d8','#eadbd7','#dce4eb','#eee4ce','#e2dced','#d9e7e2'];
+let db={users:{},current:null,requests:[],hearts:[],dailyCounts:[],superHeartRecords:[],notifications:[],birthdayWishes:[],profile:null};
+let toastTimer,refreshPromise=null,liveChannel=null,liveUserId=null,activePage='home';
+let stagedPhotoFile=null,stagedPhotoDataUrl='',stagedTone=null,profileDirty=false,profileEditMode='personal',photoCrop={x:50,y:50,zoom:1};
+function notify(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initials(name){return String(name||'').trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()||'♡'}
+function usernameValid(s){return /^[a-z0-9._]{3,20}$/.test(s)&&!s.startsWith('.')&&!s.startsWith('_')&&!s.endsWith('.')&&!s.endsWith('_')&&!s.includes('..')&&!s.includes('__')}
+// Supabase Auth requires an email/phone identifier. This private synthetic address lets the UI remain username + password only. It is never shown to users.
+function authAlias(username){return username.toLowerCase()+'@users.remember.invalid'}
+function current(){return db.profile}
+function profileFromRow(p){return {id:p.id,username:p.username,name:p.display_name,email:'',tone:p.tone||tones[0],photo:p.photo_url||'',birthday:p.birthday||'',gender:p.gender||'',specialPersonId:p.special_person_id,createdAt:p.created_at,friends:[],events:[],sent:0,changes:{month:p.name_changes_month||p.name_change_month||'',count:p.name_changes_count??p.name_change_count??0},usernameChanges:{month:p.username_changes_month||p.username_change_month||'',count:p.username_changes_count??p.username_change_count??0}}}
+function avatarMarkup(user){const tone=user?.tone||tones[0],label=user?.name||user?.username||'friend',photo=user?.photo||'';return `<span class="avatar" style="--tone:${safe(tone)};overflow:hidden">${photo?`<img src="${safe(photo)}" alt="${safe(label)}" loading="lazy" draggable="false" ondragstart="return false" oncontextmenu="return false">`:safe(initials(label))}</span>`}
+function setMiniAvatar(id,u){const el=document.getElementById(id);if(!el||!u)return;el.style.setProperty('--tone',u.tone||tones[0]);el.innerHTML=u.photo?`<img src="${safe(u.photo)}" alt="Open your profile">`:safe(initials(u.name));el.setAttribute('aria-label','Open your profile');el.title='Your profile'}
+function heartSvg(){return '<svg class="ig-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>'}
+function ago(ts){const m=Math.max(0,Math.floor((Date.now()-new Date(ts).getTime())/60000));return m<1?'JUST NOW':m<60?m+'M AGO':m<1440?Math.floor(m/60)+'H AGO':Math.floor(m/1440)+'D AGO'}
+function timeLeft(ms){return Math.ceil(ms/60000)+' min'}
+function showAuth(which){document.getElementById('loginView').classList.toggle('hidden',which!=='login');document.getElementById('signupView').classList.toggle('hidden',which!=='signup')}
+function go(page){const target=document.getElementById(page);if(!target)return;activePage=page;if(page==='activity')markActivitySeen();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));target.classList.add('active');document.getElementById('auth').classList.add('hidden');document.getElementById('nav').classList.toggle('hidden',page==='detail'||!current());document.querySelectorAll('.bottom-nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'instant'});renderAll()}
+// Data refreshes must never choose a page or send the user back to Home. Keep the current screen.
+function showApp(preferredPage,restoreScroll){const page=preferredPage||activePage||'home';activePage=page;document.getElementById('auth').classList.add('hidden');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===page));document.getElementById('nav').classList.toggle('hidden',page==='detail'||!current());document.querySelectorAll('.bottom-nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));renderAll();if(Number.isFinite(restoreScroll))requestAnimationFrame(()=>window.scrollTo({top:restoreScroll,behavior:'instant'}))}
+function seenKey(){return 'remember_activity_seen_'+(current()?.id||'guest')}
+function birthdayDayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function birthdaySeenKey(){return 'remember_birthday_seen_'+(current()?.id||'guest')+'_'+birthdayDayKey()}
+function markActivitySeen(){if(!current())return;localStorage.setItem(seenKey(),String(Date.now()));localStorage.setItem(birthdaySeenKey(),'1');const badge=document.getElementById('activityBadge');if(badge)badge.classList.add('hidden')}
+async function logout(){stagedPhotoFile=null;stagedPhotoDataUrl='';profileDirty=false;await sb.auth.signOut();db={users:{},current:null,requests:[],hearts:[],dailyCounts:[],notifications:[],profile:null};activePage='home';document.getElementById('nav').classList.add('hidden');document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('auth').classList.remove('hidden');showAuth('login');document.getElementById('loginForm').reset()}
+async function loadData(){
+ const {data:{user},error:authError}=await sb.auth.getUser();if(authError)throw authError;if(!user){db.profile=null;return false}
+ const cutoff=new Date(Date.now()-86400000).toISOString();
+ const [pr,rr,hr,nr,cr,sr,wr]=await Promise.all([
+  sb.from('profiles').select('*'),
+  sb.from('friend_requests').select('*').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`),
+  // Individual taps are intentionally short-lived: only load the last 24 hours.
+  sb.from('heart_taps').select('*').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).gte('created_at',cutoff).order('created_at',{ascending:false}),
+  // Notifications are also a 24-hour inbox, independently of permanent counts.
+  sb.from('notifications').select('*').eq('user_id',user.id).gte('created_at',cutoff).order('created_at',{ascending:false}),
+  // Daily aggregates never expire and power all-time / month / year totals.
+  sb.from('heart_tap_daily_counts').select('*').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).order('tap_date',{ascending:false}),
+  sb.from('super_heart_records').select('*').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).order('tap_date',{ascending:false}),
+  sb.from('birthday_wishes').select('*').or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`).order('created_at',{ascending:false}),
+ ]);
+ for(const x of [pr,rr,hr,nr,cr,sr])if(x.error)throw x.error;
+ if(wr.error&&wr.error.code!=='42P01')throw wr.error;
+ db.users={};(pr.data||[]).forEach(p=>db.users[p.username]=profileFromRow(p));
+ db.profile=db.users[(pr.data||[]).find(p=>p.id===user.id)?.username]||null;
+ if(!db.profile)throw new Error('Your profile is still being prepared. Please sign out and sign in again.');
+ db.current=user.id;db.requests=rr.data||[];db.hearts=hr.data||[];db.notifications=nr.data||[];db.dailyCounts=cr.data||[];db.superHeartRecords=sr.data||[];db.birthdayWishes=wr.data||[];
+ const accepted=db.requests.filter(r=>r.status==='accepted');
+ Object.values(db.users).forEach(p=>{p.friends=accepted.filter(r=>r.sender_id===p.id||r.receiver_id===p.id).map(r=>r.sender_id===p.id?db.usersById?.[r.receiver_id]?.username:Object.values(db.users).find(x=>x.id===(r.sender_id===p.id?r.receiver_id:r.sender_id))?.username).filter(Boolean)});
+ db.usersById=Object.fromEntries(Object.values(db.users).map(p=>[p.id,p]));
+ db.profile.friends=accepted.map(r=>{const id=r.sender_id===user.id?r.receiver_id:r.sender_id;return db.usersById[id]?.username}).filter(Boolean);
+ db.profile.events=db.hearts.map(h=>h.sender_id===user.id?{type:'sent',to:db.usersById[h.receiver_id]?.username,at:new Date(h.created_at).getTime(),id:h.id}:{type:'received',from:db.usersById[h.sender_id]?.username,at:new Date(h.created_at).getTime(),id:h.id}).filter(e=>e.to||e.from);
+ db.profile.sent=db.dailyCounts.filter(c=>c.sender_id===user.id).reduce((n,c)=>n+Number(c.tap_count||0),0);
+ return true;
+}
+async function refresh(){
+ if(refreshPromise) return refreshPromise;
+ refreshPromise=(async()=>{
+  // Snapshot the visible page and scroll before querying Supabase. Realtime
+  // events and notification actions must not change the user's navigation.
+  const pageBeforeRefresh=document.querySelector('.screen.active')?.id||(current()?activePage:'home');
+  const scrollBeforeRefresh=window.scrollY;
+  try{
+   const {data:{session},error:sessionError}=await sb.auth.getSession();
+   if(sessionError) throw sessionError;
+   if(!session){
+    db={users:{},current:null,requests:[],hearts:[],dailyCounts:[],notifications:[],profile:null};
+    if(liveChannel){await sb.removeChannel(liveChannel);liveChannel=null;liveUserId=null}
+    document.getElementById('auth').classList.remove('hidden');
+    document.getElementById('nav').classList.add('hidden');
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    showAuth('login');
+    return false;
+   }
+   const ok=await loadData();
+   if(ok){
+    subscribeLive();
+    const visibleNow=document.querySelector('.screen.active')?.id;
+    const pageToKeep=(visibleNow&&visibleNow!=='auth')?visibleNow:pageBeforeRefresh;
+    showApp(pageToKeep,scrollBeforeRefresh);
+    return true;
+   }
+   throw new Error('You are signed in, but your profile could not be loaded. Check the profiles table permissions and profile row.');
+  }catch(e){
+   notify(e.message||'Could not load your account.');
+   return false;
+  }
+ })();
+ try{return await refreshPromise}finally{refreshPromise=null}
+}
+const seenSuperHeartNotifications=new Set();
+function subscribeLive(){const id=current()?.id;if(!id||liveUserId===id)return;if(liveChannel)sb.removeChannel(liveChannel);liveUserId=id;liveChannel=sb.channel('remember-live-'+id).on('postgres_changes',{event:'*',schema:'public',table:'friend_requests'},()=>refresh()).on('postgres_changes',{event:'INSERT',schema:'public',table:'heart_taps'},payload=>{const row=payload.new||{};if(row.receiver_id===id){setTimeout(async()=>{const {data}=await sb.from('heart_taps').select('heart_type').eq('id',row.id).maybeSingle();if(data?.heart_type!=='super'){const sender=db.usersById?.[row.sender_id];playHeartSplash(sender?.name||sender?.username||'Someone',false);}},900);}refresh()}).on('postgres_changes',{event:'UPDATE',schema:'public',table:'notifications',filter:'user_id=eq.'+id},payload=>{const n=payload.new||{};if(n.heart_type==='super'&&n.type==='received'&&!seenSuperHeartNotifications.has(n.id)){seenSuperHeartNotifications.add(n.id);const sender=db.usersById?.[n.actor_id];playHeartSplash(sender?.name||sender?.username||'Someone',true);}refresh()}).on('postgres_changes',{event:'*',schema:'public',table:'notifications',filter:'user_id=eq.'+id},()=>refresh()).on('postgres_changes',{event:'*',schema:'public',table:'profiles'},()=>refresh()).on('postgres_changes',{event:'INSERT',schema:'public',table:'birthday_wishes',filter:'recipient_id=eq.'+id},payload=>{refresh().then(()=>playWishCelebration())}).subscribe();}
+function friendRows(){return (current()?.friends||[]).map(n=>db.users[n]).filter(Boolean)}
+function getFriend(username){return db.users[username]}
+function lastHeart(username){return db.hearts.filter(h=>h.sender_id===current()?.id&&db.usersById[h.receiver_id]?.username===username).reduce((a,h)=>Math.max(a,new Date(h.created_at).getTime()),0)}
+function remaining(username){const last=lastHeart(username);return last?Math.max(0,600000-(Date.now()-last)):0}
+function pairTotal(senderId,receiverId){return db.dailyCounts.filter(c=>c.sender_id===senderId&&c.receiver_id===receiverId).reduce((n,c)=>n+Number(c.tap_count||0),0)}
+function pairDailyRows(senderId,receiverId){return db.dailyCounts.filter(c=>c.sender_id===senderId&&c.receiver_id===receiverId).slice().sort((a,b)=>String(b.tap_date).localeCompare(String(a.tap_date)))}
+function pairSuperHeartCount(senderId,receiverId){return db.superHeartRecords.filter(r=>r.sender_id===senderId&&r.receiver_id===receiverId).length}
+function pairHeartTotal(a,b){return db.dailyCounts.filter(x=>(x.sender_id===a&&x.receiver_id===b)||(x.sender_id===b&&x.receiver_id===a)).reduce((n,x)=>n+Number(x.tap_count||0),0)}
+function countRowsByPeriod(rows,period){const map=new Map();rows.forEach(r=>{const d=String(r.tap_date).slice(0,10);const key=period==='day'?d:period==='month'?d.slice(0,7):d.slice(0,4);map.set(key,(map.get(key)||0)+Number(r.tap_count||0))});return [...map.entries()].sort((a,b)=>b[0].localeCompare(a[0]))}
+function periodLabel(key,period){if(period==='year')return key;if(period==='month'){const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+let historySwitchId=0;
+function compactHistory(rows,emptyText){
+ if(!rows.length)return `<div class="empty">${safe(emptyText)}</div>`;
+ const id='history-'+(++historySwitchId);
+ const periods=[['day','Day'],['month','Month'],['year','Year']];
+ const tabs=periods.map(([period,label],i)=>`<button type="button" data-history-tab="${id}" data-period="${period}" aria-selected="${i===0?'true':'false'}">${label}</button>`).join('');
+ const panels=periods.map(([period],i)=>{
+  const groups=countRowsByPeriod(rows,period);
+  const total=groups.reduce((n,x)=>n+x[1],0);
+  const content=groups.map(([key,count])=>`<div class="activity-card"><div class="activity-symbol">${heartSvg()}</div><div class="activity-copy"><b>${safe(periodLabel(key,period))}</b></div><span class="count-pill">${count} TAPS</span></div>`).join('');
+  return `<div class="history-panel" data-history-panel="${id}" data-period="${period}" ${i===0?'':'hidden'}>${content||'<div class="empty">No totals for this period yet.</div>'}</div>`;
+ }).join('');
+ return `<div class="history-switch" role="tablist" aria-label="Choose totals period">${tabs}</div>${panels}`;
+}
+function friendButton(username){const f=getFriend(username);if(!f)return '';const wait=remaining(username),sent=pairTotal(current().id,f.id),received=pairTotal(f.id,current().id);return `<article class="friend-card"><button class="friend-open" data-friend="${safe(username)}">${avatarMarkup(f)}<span class="friend-meta"><span class="friend-name">${safe(f.name)}</span><span class="friend-handle">@${safe(username)}</span></span></button><div class="friend-actions-row"><div class="friend-counts"><span class="friend-count theirs">${received}</span><span class="friend-count mine">${sent}</span></div><button class="heart-btn circle-tap ${wait?'is-liked':''}" data-heart="${safe(username)}" ${wait?'disabled':''} aria-label="Send heart">${heartSvg()}</button></div><button class="friend-remove-inline" data-action="remove-friend" data-remove-username="${safe(username)}" aria-label="Remove @${safe(username)} from your circle">REMOVE FRIEND</button></article>`}
+function renderHome(){const u=current();if(!u)return;setMiniAvatar('homeAvatar',u);setMiniAvatar('circleAvatar',u);setMiniAvatar('requestsAvatar',u);setMiniAvatar('activityAvatar',u);setMiniAvatar('profileTopAvatar',u);document.getElementById('greeting').textContent='Good to see you, '+u.name.split(' ')[0]+'.';document.getElementById('homeUsername').textContent='@'+u.username;const input=document.getElementById('specialUsername');if(document.activeElement!==input)input.value=u.specialPersonId?(Object.values(db.users).find(p=>p.id===u.specialPersonId)?.username||''):'';renderSpecialPerson()}
+function renderSpecialPerson(){const host=document.getElementById('specialPersonCard'),u=current();if(!host||!u)return;const f=Object.values(db.users).find(p=>p.id===u.specialPersonId);if(!f){host.innerHTML='<div class="special-empty">Your chosen person will appear here.</div>';return}const wait=remaining(f.username),sent=pairTotal(u.id,f.id),received=pairTotal(f.id,u.id);host.innerHTML=`<article class="special-person-card">${avatarMarkup(f)}<div><span class="friend-name">${safe(f.name)}</span><div class="friend-handle">@${safe(f.username)}</div><div class="special-counts"><span class="special-count theirs">${received}</span><span class="special-count mine">${sent}</span></div><button class="heart-btn special-heart" data-heart="${safe(f.username)}" ${wait?'disabled':''} aria-label="Send a heart">${heartSvg()}</button></div></article>`}
+function renderCircle(){const u=current();if(!u)return;const q=(document.getElementById('friendSearch').value||'').toLowerCase();const list=friendRows().filter(f=>(f.name+' '+f.username).toLowerCase().includes(q));document.getElementById('circleFriends').innerHTML=list.map(f=>friendButton(f.username)).join('')||'<div class="empty"><strong>Your circle starts here.</strong>Add someone by their username. They will join after accepting your request.</div>'}
+function renderFriendRequests(){const u=current();if(!u)return;const incoming=db.requests.filter(r=>r.receiver_id===u.id&&r.status==='pending'),outgoing=db.requests.filter(r=>r.sender_id===u.id&&r.status==='pending');let html='';if(incoming.length)html+='<div class="section-row"><h2>Received requests</h2><span class="hint">'+incoming.length+' WAITING</span></div><div class="request-list">'+incoming.map(r=>{const f=Object.values(db.users).find(p=>p.id===r.sender_id);return f?`<div class="request-card">${avatarMarkup(f)}<div class="request-copy"><strong>${safe(f.name)}</strong><span>@${safe(f.username)} wants to add you</span></div><div class="request-actions"><button class="decline" data-request-decline="${r.id}">DECLINE</button><button class="accept" data-request-accept="${r.id}">ACCEPT</button></div></div>`:''}).join('')+'</div>';if(outgoing.length)html+='<div class="section-row"><h2>Sent requests</h2><span class="hint">'+outgoing.length+' PENDING</span></div><div class="request-list">'+outgoing.map(r=>{const f=Object.values(db.users).find(p=>p.id===r.receiver_id);return f?`<div class="request-card">${avatarMarkup(f)}<div class="request-copy"><strong>${safe(f.name)}</strong><span>@${safe(f.username)} · waiting for their reply</span></div><span class="request-pending">SENT</span></div>`:''}).join('')+'</div>';if(!incoming.length&&!outgoing.length)html='<div class="empty"><strong>No requests yet.</strong>When someone asks to join your circle, you’ll find it here.</div>';document.getElementById('requestsPageSection').innerHTML=html;const badge=document.getElementById('requestBadge');badge.textContent=incoming.length;badge.classList.toggle('hidden',!incoming.length)}
+function activityCard(n){const actor=db.usersById[n.actor_id];if(!actor)return '';const sent=n.type==='sent',superHeart=n.heart_type==='super';return `<div class="activity-card ${sent?'activity-sent':'activity-received'} ${superHeart?'activity-super-heart':''}"><div class="activity-symbol ${superHeart?'super-heart-symbol':''}">${heartSvg()}${superHeart?'<span class="super-heart-caption">SUPER</span>':''}</div><div class="activity-copy">${sent?(superHeart?'You sent a SUPER HEART to':'You sent a heart to'):(superHeart?'You received a SUPER HEART from':'You received a heart from')} <b>${safe(actor.name)}</b></div><div class="activity-time">${ago(n.created_at)}</div><button class="activity-dismiss" data-clear-one="${n.id}" aria-label="Clear this notification">×</button></div>`}
+async function sendBirthdayWish(friendId){
+ const friend=Object.values(db.users).find(x=>x.id===friendId);if(!friend)return;
+ const today=new Date().toISOString().slice(0,10);
+ const alreadySent=db.birthdayWishes.some(w=>w.sender_id===current().id&&w.recipient_id===friendId&&String(w.wish_date||w.created_at||'').slice(0,10)===today);
+ if(alreadySent){notify('You have already sent birthday wishes to '+friend.name+' today.');return}
+ try{const {error}=await sb.from('birthday_wishes').insert({recipient_id:friendId,sender_id:current().id,message:'Happy birthday! Wishing you a beautiful day filled with happiness. 🎉',wish_date:today});if(error){if(error.code==='23505'){notify('You have already sent birthday wishes to '+friend.name+' today.');return}throw error}await refresh();notify('Birthday wishes sent to '+friend.name+'! 🎊');playWishCelebration();}catch(e){notify(e.message||'Could not send birthday wishes.');}
+}
+function playWishCelebration(){const symbols=['🎊','💕','💗','♡','✨','🎉'];for(let i=0;i<22;i++){const el=document.createElement('span');el.className='wish-spark';el.textContent=symbols[i%symbols.length];el.style.left=(8+Math.random()*84)+'vw';el.style.top=(48+Math.random()*35)+'vh';el.style.animationDelay=(Math.random()*.45)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}}
+let birthdayMidnightTimer=null;
+function scheduleBirthdayMidnightRefresh(){if(birthdayMidnightTimer)clearTimeout(birthdayMidnightTimer);const now=new Date();const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,1);birthdayMidnightTimer=setTimeout(()=>{if(document.visibilityState==='visible'&&document.getElementById('activity')?.classList.contains('active'))renderActivity();},Math.max(1000,next.getTime()-now.getTime()));}
+function renderActivity(){
+ const u=current();if(!u)return;
+ setMiniAvatar('activityAvatar',u);
+ const notes=db.notifications.filter(n=>(n.type==='sent'||n.type==='received')&&!n.cleared_at);
+ document.getElementById('activityCount').textContent=notes.length+' MOMENTS';
+ const badge=document.getElementById('activityBadge');
+ const lastSeen=Number(localStorage.getItem(seenKey())||0);
+ const unseen=notes.some(n=>new Date(n.created_at).getTime()>lastSeen);
+ if(badge)badge.classList.toggle('hidden',!unseen);
+ const hasNewSuperHeart=notes.some(n=>n.type==='received'&&n.heart_type==='super'&&new Date(n.created_at).getTime()>lastSeen);
+ const todayKey=(()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')})();
+ const wishSeenAt=Number(localStorage.getItem('remember_birthday_wishes_seen_'+u.id)||0);
+ const hasNewBirthdayWish=db.birthdayWishes.some(w=>w.recipient_id===u.id&&!w.cleared_at&&new Date(w.created_at).getTime()>wishSeenAt);
+ const hasBirthdayToday=(u.friends||[]).map(name=>db.users[name]).some(f=>f&&f.birthday===todayKey);
+ if(activePage==='activity')localStorage.setItem('remember_birthday_wishes_seen_'+u.id,String(Date.now()));
+ const birthdayFriends=(u.friends||[]).map(name=>db.users[name]).filter(f=>f&&f.birthday===todayKey);
+ const activityNav=document.getElementById('activityNavButton');
+ const birthdayUnseen=birthdayFriends.length>0&&localStorage.getItem(birthdaySeenKey())!=='1';
+ if(activityNav){activityNav.classList.toggle('has-super-heart',hasNewSuperHeart);activityNav.classList.toggle('has-birthday',birthdayUnseen||hasNewBirthdayWish);}
+ const day=Date.now()-86400000;
+ const daily=notes.filter(n=>new Date(n.created_at).getTime()>=day);
+ const birthdayCards=birthdayFriends.map(f=>`<div class="activity-card birthday-card"><div class="activity-symbol birthday-symbol">✦</div><div class="activity-copy"><strong>Today is ${safe(f.name)}’s birthday!</strong><span> Send them a little love and make their day special.</span><button class="birthday-wish-btn" data-send-birthday-wish="${safe(f.id)}">SEND BIRTHDAY WISHES ✨</button></div><div class="activity-time">TODAY</div></div>`);
+ const incomingWishes=db.birthdayWishes.filter(w=>w.recipient_id===u.id&&!w.cleared_at&&new Date(w.created_at).toDateString()===new Date().toDateString()).map(w=>{const sender=db.usersById[w.sender_id];return `<div class="activity-card birthday-wish-card"><div class="activity-symbol">🎊</div><div class="activity-copy"><strong>${safe(sender?.name||'A friend')} sent you birthday wishes</strong><span>${safe(w.message||'Happy birthday!')} · 🎊 💕</span></div><div class="activity-time">${ago(w.created_at)}</div><button class="activity-dismiss" data-clear-wish="${w.id}" aria-label="Clear birthday wish">×</button></div>`});
+ document.getElementById('dailyActivity').innerHTML=[...birthdayCards,...incomingWishes,...daily.map(activityCard)].join('')||'<div class="empty"><strong>A fresh day.</strong>No uncleared heart notifications or birthdays today.</div>';
+ scheduleBirthdayMidnightRefresh();
+}
+function openProfileEdit(mode='personal'){if(!current())return;profileEditMode=mode;renderProfile();const personal=mode==='personal';document.getElementById('personalDetailsPanel').hidden=!personal;document.getElementById('profilePhotoPanel').hidden=personal;document.getElementById('profileEditTitle').textContent=personal?'Personal details':'Profile photo';document.querySelector('.profile-edit-heading p').textContent=personal?'Update your display name and username.':'Choose and adjust your profile photo.';const save=document.querySelector('#profileEditOverlay [data-action=save-profile]');save.textContent=personal?'SAVE DETAILS':'SAVE PHOTO';const overlay=document.getElementById('profileEditOverlay');overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById(personal?'editName':'profilePhotoFile')?.focus({preventScroll:true}),100)}
+function closeProfileEdit(){const overlay=document.getElementById('profileEditOverlay');if(!overlay)return;overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function syncGenderPicker(){const value=document.getElementById('editGender')?.value||'';const trigger=document.getElementById('genderTrigger');if(trigger)trigger.textContent=value||'Select';document.querySelectorAll('.gender-option').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.genderValue===value)));}
+function closeGenderMenu(){const menu=document.getElementById('genderMenu'),trigger=document.getElementById('genderTrigger');if(menu)menu.hidden=true;if(trigger)trigger.setAttribute('aria-expanded','false')}
+function renderProfile(){const u=current();if(!u)return;const photo=stagedPhotoDataUrl||u.photo;document.getElementById('profileAvatar').innerHTML=photo?`<img src="${safe(photo)}" alt="Profile photo">`:safe(initials(u.name));const cropPreview=document.getElementById('photoCropPreview');if(cropPreview){if(cropPreview.src!==photo){cropPreview.onload=paintPhotoCrop;cropPreview.src=photo||'';}paintPhotoCrop();}document.getElementById('profileAvatar').style.setProperty('--tone',u.tone);document.getElementById('profileName').textContent=u.name;document.getElementById('profileUsername').textContent='@'+u.username;document.getElementById('profileSent').textContent=db.dailyCounts.filter(c=>c.sender_id===u.id).reduce((n,c)=>n+Number(c.tap_count||0),0);document.getElementById('profileFriends').textContent=u.friends.length;const name=document.getElementById('editName'),uname=document.getElementById('editUsername');if(!profileDirty){name.value=u.name;uname.value=u.username;document.getElementById('editBirthday').value=u.birthday||'';document.getElementById('editGender').value=u.gender||'';syncGenderPicker()}document.getElementById('nameLimit').textContent='Display name changes are limited to 2 per month.';document.getElementById('usernameLimit').textContent='Username changes are limited to 2 per month.'}
+function paintPhotoCrop(){const frame=document.getElementById('photoCropFrame'),img=document.getElementById('photoCropPreview');if(!frame||!img||!img.naturalWidth||!img.naturalHeight)return;const rect=frame.getBoundingClientRect();if(!rect.width||!rect.height)return;const cover=Math.max(rect.width/img.naturalWidth,rect.height/img.naturalHeight);const w=img.naturalWidth*cover*photoCrop.zoom,h=img.naturalHeight*cover*photoCrop.zoom;img.style.width=w+'px';img.style.height=h+'px';img.style.left=(-(w-rect.width)*(photoCrop.x/100))+'px';img.style.top=(-(h-rect.height)*(photoCrop.y/100))+'px';}
+
+function renderAll(){if(!current())return;renderHome();renderCircle();renderFriendRequests();renderActivity();renderProfile()}
+async function rpc(name,args){const {data,error}=await sb.rpc(name,args);if(error)throw error;return data}
+async function sendFriendRequest(){const value=document.getElementById('addUsername').value.trim().toLowerCase().replace(/^@/,'');if(!usernameValid(value)){notify('Use a valid lowercase username.');return}if(value===current().username){notify('You cannot add yourself.');return}const friend=getFriend(value);if(!friend){notify('We could not find @'+value+'.');return}if(current().friends.includes(value)){notify('@'+value+' is already in your circle.');return}try{await rpc('send_friend_request',{target_username:value});document.getElementById('addUsername').value='';closeAdd();await refresh();notify('Friend request sent to @'+value+'.')}catch(e){notify(e.message||'Could not send request.')}}
+async function respondRequest(id,accept){try{await rpc('respond_friend_request',{request_id:id,accept_request:accept});await refresh();notify(accept?'Friend request accepted.':'Request declined.')}catch(e){notify(e.message||'Could not update request.')}}
+async function removeFriend(username){
+ const f=getFriend(username);if(!f)return;
+ if(!confirm('Remove @'+username+' from your circle?'))return;
+ const pageToKeep=document.querySelector('.screen.active')?.id||activePage||'circle';
+ const scrollToKeep=window.scrollY;
+ try{
+  await rpc('remove_friend',{target_username:username});
+  if(current().specialPersonId===f.id){
+   const {error}=await sb.from('profiles').update({special_person_id:null}).eq('id',current().id);
+   if(error)throw error;
+  }
+  await refresh();
+  if(pageToKeep==='detail'){
+   document.getElementById('detailContent').innerHTML='<div class="empty"><strong>Friend removed.</strong>@'+safe(username)+' is no longer in your circle.</div>';
+   activePage='detail';
+   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='detail'));
+   document.getElementById('nav').classList.add('hidden');
+  }
+  requestAnimationFrame(()=>window.scrollTo({top:scrollToKeep,behavior:'instant'}));
+  notify('@'+username+' has been removed from your circle.');
+ }catch(e){notify(e.message||'Could not remove this friend. Run the remove_friend SQL function in Supabase first.')}
+}
+function playHeartSplash(senderLabel,isSuper=false,celebrationMs=0,labelOverride=''){const layer=document.getElementById('heartSplashLayer');if(!layer)return;const amount=isSuper?34:8;for(let i=0;i<amount;i++){const h=document.createElement('span');h.className='super-heart';h.textContent='♥';h.style.setProperty('--x',(8+Math.random()*84)+'vw');h.style.setProperty('--size',(isSuper?25:15)+Math.random()*(isSuper?34:18)+'px');h.style.setProperty('--duration',celebrationMs?((celebrationMs/1000-.35)+Math.random()*.25)+'s':(2.1+Math.random()*1.5)+'s');h.style.setProperty('--drift',((Math.random()-.5)*150)+'px');h.style.setProperty('--spin',((Math.random()-.5)*55)+'deg');h.style.animationDelay=(celebrationMs?Math.random()*.15:Math.random()*.45)+'s';layer.appendChild(h);h.addEventListener('animationend',()=>h.remove(),{once:true})}if(isSuper||labelOverride){const label=document.createElement('span');label.className='super-heart-label';label.textContent=labelOverride||'SUPER HEART';layer.appendChild(label);setTimeout(()=>label.remove(),celebrationMs||1000)}if(senderLabel)notify(senderLabel+(isSuper?' sent you a SUPER HEART ♥':' sent you a heart ♡'))}
+async function sendHeart(username,isSuper=false){const f=getFriend(username);if(!f)return;if(!current().friends.includes(username)){notify('Add this person to your circle first.');return}const wait=remaining(username);if(wait){notify('Your next heart is ready in '+timeLeft(wait));return}const beforeTotal=pairHeartTotal(current().id,f.id);try{await rpc('send_heart',{target_username:username});if(isSuper){const {data:{user}}=await sb.auth.getUser();const {data:latest,error:findError}=await sb.from('heart_taps').select('id').eq('sender_id',user.id).eq('receiver_id',f.id).order('created_at',{ascending:false}).limit(1).maybeSingle();if(findError)throw findError;if(!latest)throw new Error('Heart was sent, but its record could not be found. Please refresh and check your heart history.');const {data:tagged,error:tagError}=await sb.from('heart_taps').update({heart_type:'super'}).eq('id',latest.id).select('id,heart_type').maybeSingle();if(tagError)throw new Error('Super Heart was sent, but the database blocked its type update: '+tagError.message+'. Run the Super Hearts permissions SQL.');if(!tagged||tagged.heart_type!=='super')throw new Error('Super Heart was sent, but the database did not confirm its type. Run the Super Hearts permissions SQL.');const {error:notificationError}=await sb.from('notifications').update({heart_type:'super'}).or(`and(user_id.eq.${user.id},actor_id.eq.${f.id},type.eq.sent),and(user_id.eq.${f.id},actor_id.eq.${user.id},type.eq.received)`).gte('created_at',new Date(Date.now()-120000).toISOString());if(notificationError)console.warn('Super Heart notification update failed:',notificationError.message);}await refresh();const afterTotal=pairHeartTotal(current().id,f.id);if(Math.floor(beforeTotal/50)<Math.floor(afterTotal/50)&&afterTotal>0&&afterTotal%50===0){playHeartSplash('',true,5000,'50 HEARTS');}if(document.getElementById('detail').classList.contains('active'))openDetail(username);if(isSuper){playHeartSplash('',true);notify('Super Heart sent to '+f.name+' ♥')}else notify('A little heart sent to '+f.name+' ♡')}catch(e){notify(e.message||'Could not send your heart.')}}
+function openAdd(){document.getElementById('addOverlay').classList.add('open');setTimeout(()=>document.getElementById('addUsername').focus(),80)}function closeAdd(){document.getElementById('addOverlay').classList.remove('open')}
+async function setSpecialPerson(){const value=document.getElementById('specialUsername').value.trim().toLowerCase().replace(/^@/,'');if(!value){notify('Enter a username first.');return}const f=getFriend(value);if(!f||!current().friends.includes(value)){notify('Choose someone already in your circle.');return}try{const {error}=await sb.from('profiles').update({special_person_id:f.id}).eq('id',current().id);if(error)throw error;await refresh();notify('Your special person is set.')}catch(e){notify(e.message||'Could not save this person.')}}
+async function cropSelectedPhoto(file){return new Promise((resolve,reject)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{try{const side=Math.min(img.naturalWidth,img.naturalHeight)/photoCrop.zoom;const left=(img.naturalWidth-side)*(photoCrop.x/100);const top=(img.naturalHeight-side)*(photoCrop.y/100);const canvas=document.createElement('canvas');canvas.width=700;canvas.height=700;const ctx=canvas.getContext('2d');ctx.drawImage(img,left,top,side,side,0,0,700,700);canvas.toBlob(blob=>{URL.revokeObjectURL(url);blob?resolve(blob):reject(new Error('Could not prepare the cropped photo.'))},'image/jpeg',.92)}catch(e){URL.revokeObjectURL(url);reject(e)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read the selected photo.'))};img.src=url})}
+
+async function saveProfile(){
+ const u=current();
+ const personal=profileEditMode==='personal';
+ const name=document.getElementById('editName').value.trim();
+ const next=document.getElementById('editUsername').value.trim().toLowerCase();
+ const birthday=document.getElementById('editBirthday').value.trim();
+ const gender=document.getElementById('editGender').value;
+ if(personal&&birthday&&!/^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])$/.test(birthday)){notify('Enter birthday as DD-MM, for example 06-12.');return}
+ if(personal&&birthday){const [dd,mm]=birthday.split('-').map(Number);const check=new Date(2000,mm-1,dd);if(check.getMonth()!==mm-1||check.getDate()!==dd){notify('That day and month are not a valid date.');return}}
+ if(personal&&!name){notify('Please add a display name.');return}
+ if(personal&&!usernameValid(next)){notify('Username: 3–20 lowercase letters, numbers, dots or underscores.');return}
+ if(!personal&&!stagedPhotoFile){notify('Choose a profile photo first.');return}
+ const button=document.querySelector('#profileEditOverlay [data-action=save-profile]');
+ if(button){button.disabled=true;button.textContent='SAVING…'}
+ try{
+  if(personal){
+   if(next!==u.username) await rpc('update_my_profile',{new_display_name:name,new_username:next});
+   else if(name!==u.name){const {error}=await sb.from('profiles').update({display_name:name}).eq('id',u.id);if(error)throw error;}
+   if((birthday||'')!==(u.birthday||'')||gender!==(u.gender||'')){await rpc('set_my_profile_details',{new_birthday:birthday||null,new_gender:gender||null});}
+   profileDirty=false;
+  }else{
+   const cropped=await cropSelectedPhoto(stagedPhotoFile);
+   const path=u.id+'/avatar.jpg';
+   const {error:upErr}=await sb.storage.from('profile-photos').upload(path,cropped,{upsert:true,contentType:'image/jpeg',cacheControl:'3600'});
+   if(upErr){if(/bucket not found/i.test(upErr.message||''))throw new Error('The Supabase profile-photos storage bucket is missing. Create a public bucket named profile-photos and allow signed-in users to upload to their own folder.');throw upErr;}
+   const photoUrl=sb.storage.from('profile-photos').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
+   const {error}=await sb.from('profiles').update({photo_url:photoUrl}).eq('id',u.id);if(error)throw error;
+   stagedPhotoFile=null;stagedPhotoDataUrl='';
+  }
+  await refresh();closeProfileEdit();notify(personal?'Personal details saved.':'Profile photo saved.');
+ }catch(e){notify(e.message||'Could not save your changes.')}
+ finally{if(button){button.disabled=false;button.textContent=personal?'SAVE DETAILS':'SAVE PHOTO'}}
+}
+
+async function copyUsername(){
+ const value='@'+current().username;
+ // Android browsers opened from a downloaded HTML file may not expose the Clipboard API.
+ // Try the modern API first, then use a selection + execCommand fallback in the same tap.
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(value);
+   notify('Username copied.');
+   return;
+  }
+ }catch(err){}
+ let copied=false;
+ const field=document.createElement('textarea');
+ field.value=value;field.setAttribute('readonly','');field.setAttribute('aria-hidden','true');
+ field.style.position='fixed';field.style.top='0';field.style.left='-9999px';field.style.opacity='0';field.style.fontSize='16px';
+ document.body.appendChild(field);
+ try{
+  field.focus({preventScroll:true});field.select();field.setSelectionRange(0,field.value.length);
+  copied=!!(document.execCommand&&document.execCommand('copy'));
+ }catch(err){copied=false}
+ field.remove();
+ if(copied){notify('Username copied.');}
+ else{
+  // Last-resort manual copy UI for browsers that block both clipboard methods.
+  window.prompt('Copy your username:',value);
+ }
+}
+async function loadImageFile(file){if(!file)return;if(!file.type.startsWith('image/')){notify('Please choose an image file.');return}if(file.size>5*1024*1024){notify('Choose an image smaller than 5 MB.');return}stagedPhotoFile=file;photoCrop={x:50,y:50,zoom:1.15};const reader=new FileReader();reader.onload=()=>{stagedPhotoDataUrl=String(reader.result||'');renderProfile();notify('Photo preview ready. Adjust the crop, then press Save Profile.')};reader.onerror=()=>notify('Could not preview that image.');reader.readAsDataURL(file)}
+async function clearOneNotification(id){try{const {error}=await sb.from('notifications').update({cleared_at:new Date().toISOString()}).eq('id',id).eq('user_id',current().id);if(error)throw error;await refresh()}catch(e){notify(e.message||'Could not clear notification.')}}
+async function clearAllNotifications(){try{const {error}=await sb.from('notifications').update({cleared_at:new Date().toISOString()}).eq('user_id',current().id).is('cleared_at',null);if(error)throw error;const {error:wishError}=await sb.rpc('clear_my_birthday_wishes');if(wishError)throw wishError;localStorage.setItem('remember_birthday_wishes_seen_'+current().id,String(Date.now()));await refresh();notify('All activity cleared. Heart counts are unchanged.')}catch(e){notify(e.message||'Could not clear notifications.')}}
+async function clearBirthdayWish(id){try{const {error}=await sb.rpc('clear_my_birthday_wish',{wish_id:id});if(error)throw error;await refresh()}catch(e){notify(e.message||'Could not clear birthday wish.')}}
+function friendshipStart(myId,friendId){
+ const r=db.requests.filter(x=>x.status==='accepted'&&((x.sender_id===myId&&x.receiver_id===friendId)||(x.sender_id===friendId&&x.receiver_id===myId))).sort((a,b)=>new Date(a.accepted_at||a.created_at)-new Date(b.accepted_at||b.created_at))[0];
+ return r?.accepted_at||r?.created_at||null;
+}
+function streakForPair(a,b){
+ const dates=[...new Set(db.dailyCounts.filter(x=>((x.sender_id===a&&x.receiver_id===b)||(x.sender_id===b&&x.receiver_id===a))&&Number(x.tap_count)>0).map(x=>String(x.tap_date).slice(0,10)))].sort();
+ let best=0,run=0,prev=null;
+ for(const d of dates){const t=new Date(d+'T00:00:00Z').getTime();run=prev!==null&&t-prev===86400000?run+1:1;best=Math.max(best,run);prev=t}
+ return best;
+}
+function openDetail(username){
+ const f=getFriend(username);if(!f)return;
+ const u=current(),wait=remaining(username),a=u.id,b=f.id;
+ const sentRows=pairDailyRows(a,b),receivedRows=pairDailyRows(b,a);
+ const sentTotal=sentRows.reduce((n,r)=>n+Number(r.tap_count||0),0),receivedTotal=receivedRows.reduce((n,r)=>n+Number(r.tap_count||0),0),total=sentTotal+receivedTotal,sentSuper=pairSuperHeartCount(a,b),receivedSuper=pairSuperHeartCount(b,a);
+ const streak=streakForPair(a,b);
+ const firstHeart=db.dailyCounts.filter(x=>(x.sender_id===a&&x.receiver_id===b)||(x.sender_id===b&&x.receiver_id===a)).map(x=>String(x.tap_date).slice(0,10)).sort()[0];
+ const became=friendshipStart(a,b);
+ document.getElementById('detailContent').innerHTML=`
+  <div class="detail-hero"><div class="avatar" style="--tone:${safe(f.tone)};overflow:hidden">${f.photo?`<img src="${safe(f.photo)}" alt="">`:safe(initials(f.name))}</div>${f.birthday?`<div class="birthday-hero-note"><span class="spark">✦</span><span><small>BIRTHDAY</small><strong>${new Date(2000,Number(f.birthday.split('-')[1])-1,Number(f.birthday.split('-')[0])).toLocaleDateString(undefined,{day:'numeric',month:'long'})}</strong></span></div>`:''}<h1>${safe(f.name)}</h1><p>@${safe(f.username)} · IN YOUR CIRCLE</p><button class="heart-btn detail-tap ${wait?'is-liked':''}" data-heart="${safe(username)}" ${wait?'disabled':''}>${heartSvg()}<span>${wait?'SENT':'SEND A HEART'}</span></button></div>
+  <div class="stats"><div class="stat"><strong>${sentTotal}</strong><span>HEARTS YOU'VE SENT</span></div><div class="stat"><strong>${receivedTotal}</strong><span>HEARTS THEY'VE SENT YOU</span></div></div>
+  <div class="section-row"><h2>When they tapped</h2><span class="hint">ALL TIME</span></div>${compactHistory(receivedRows,'No hearts received from them yet.')}
+  <div class="section-row"><h2>Your moments</h2><span class="hint">ALL TIME</span></div>${compactHistory(sentRows,'Your first heart to '+safe(f.name)+' is waiting.')}
+  <div class="section-row"><h2>If you ever forget…</h2><span class="hint">YOUR FRIENDSHIP ARCHIVE</span></div>
+  <div class="stats"><div class="stat"><strong>${sentSuper}</strong><span>SUPER HEARTS YOU SENT</span></div><div class="stat"><strong>${receivedSuper}</strong><span>SUPER HEARTS THEY SENT</span></div></div>
+  <div class="stats"><div class="stat"><strong>${firstHeart?new Date(firstHeart+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—'}</strong><span>FIRST EXCHANGED HEART</span></div><div class="stat"><strong>${streak} days</strong><span>LONGEST HEART STREAK</span></div></div>
+  <button class="friend-remove" data-action="remove-friend" data-remove-username="${safe(username)}">REMOVE FROM YOUR CIRCLE</button>`;
+ go('detail');
+}
+function chooseTone(t){/* Profile colour customization has been removed. */}
+async function signin(){
+ const username=document.getElementById('loginUsername').value.trim().toLowerCase();
+ const password=document.getElementById('loginPassword').value;
+ if(!usernameValid(username)){notify('Enter a valid username.');return}
+ if(!password){notify('Enter your password.');return}
+ const button=document.querySelector('#loginForm button[type="submit"]');
+ if(button){button.disabled=true;button.dataset.oldText=button.textContent;button.textContent='SIGNING IN…'}
+ try{
+  const {data,error}=await sb.auth.signInWithPassword({email:authAlias(username),password});
+  if(error) throw error;
+  if(!data.session){
+   const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+   if(sessionError) throw sessionError;
+   if(!sessionData.session) throw new Error('Supabase did not create a login session. In Supabase Dashboard → Authentication → Providers → Email, turn OFF Confirm email, then try signing in again.');
+  }
+  const ok=await refresh();
+  if(!ok) throw new Error('Login succeeded, but Remember could not load your profile. Check the profiles SELECT policy in Supabase.');
+ }catch(e){
+  const message=(e.message||'Sign in failed.');
+  if(/invalid login credentials/i.test(message)) notify('Username or password is incorrect. If this is your existing account, use the exact password you chose when registering.');
+  else if(/email not confirmed/i.test(message)) notify('Your account exists, but email confirmation is enabled. Turn OFF Confirm email in Supabase Authentication settings, then sign in again.');
+  else notify(message);
+ }finally{
+  if(button){button.disabled=false;button.textContent=button.dataset.oldText||'SIGN IN'}
+ }
+}
+async function signup(){
+ const name=document.getElementById('newName').value.trim();
+ const username=document.getElementById('newUsername').value.trim().toLowerCase();
+ const password=document.getElementById('newPassword').value;
+ const confirm=document.getElementById('confirmPassword').value;
+ if(!name){notify('Please enter your name.');return}
+ if(!usernameValid(username)){notify('Username: 3–20 lowercase letters, numbers, dots or underscores.');return}
+ if(password.length<8){notify('Use a password with at least 8 characters.');return}
+ if(password!==confirm){notify('Your passwords do not match.');return}
+ const button=document.querySelector('#signupForm button[type="submit"]');
+ if(button){button.disabled=true;button.dataset.oldText=button.textContent;button.textContent='CREATING ACCOUNT…'}
+ try{
+  const {data,error}=await sb.auth.signUp({email:authAlias(username),password,options:{data:{username,display_name:name}}});
+  if(error){
+   if(/already registered|already exists|duplicate key|unique constraint/i.test(error.message||'')){
+    showAuth('login');
+    document.getElementById('loginUsername').value=username;
+    notify('That username already has an account. Sign in with its existing password instead.');
+    return;
+   }
+   throw error;
+  }
+  if(!data.user) throw new Error('Supabase did not return a user account.');
+  // The database trigger handle_new_remember_user() creates the profiles row.
+  // Do not upsert it again here: that caused duplicate/permission errors.
+  if(!data.session){
+   showAuth('login');
+   document.getElementById('loginUsername').value=username;
+   notify('Account created. For username-only sign-in, turn OFF Confirm email in Supabase Authentication settings, then sign in.');
+   return;
+  }
+  document.getElementById('signupForm').reset();
+  const ok=await refresh();
+  if(!ok) throw new Error('Your account was created, but the profile is not readable yet. Check the profiles SELECT policy in Supabase.');
+  notify('Welcome to remember, '+name.split(' ')[0]+'.');
+ }catch(e){
+  const message=e.message||'Could not create your account.';
+  if(/database error saving new user/i.test(message)){
+   notify('Supabase could not create the profile. This username may already be registered. Switch to Sign in and use the existing account.');
+  }else notify(message);
+ }finally{
+  if(button){button.disabled=false;button.textContent=button.dataset.oldText||'CREATE MY ACCOUNT'}
+ }
+}
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();signin()});document.getElementById('signupForm').addEventListener('submit',e=>{e.preventDefault();signup()});
+// Prevent Android Chrome from starting an image drag while a friend card's heart is being long-pressed.
+document.addEventListener('dragstart',e=>{if(e.target.closest('.friend-card, .friend-open, [data-heart]')){e.preventDefault();e.stopPropagation() }},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.friend-card, .friend-open, [data-heart]')){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('selectstart',e=>{if(e.target.closest('.friend-card'))e.preventDefault()},true);
+// Quick tap sends one heart. Holding for 320ms previews a Super Heart burst; release sends one recorded heart.
+const heartHold={timer:null,button:null,username:null,holding:false,suppressClick:false,previewTimer:null};
+function stopHeartHold(send){if(!heartHold.button)return;clearTimeout(heartHold.timer);clearInterval(heartHold.previewTimer);const btn=heartHold.button,username=heartHold.username,wasHolding=heartHold.holding;btn.classList.remove('is-holding','is-super-ready');heartHold.button=null;heartHold.username=null;heartHold.holding=false;if(wasHolding){heartHold.suppressClick=true;setTimeout(()=>heartHold.suppressClick=false,500);if(send)sendHeart(username,true)}}
+document.addEventListener('pointerdown',e=>{const btn=e.target.closest('[data-heart]');if(!btn||btn.disabled)return;heartHold.button=btn;heartHold.username=btn.dataset.heart;heartHold.holding=false;heartHold.timer=setTimeout(()=>{if(!heartHold.button)return;heartHold.holding=true;btn.classList.add('is-holding','is-super-ready');playHeartSplash('');heartHold.previewTimer=setInterval(()=>playHeartSplash(''),650)},320)});
+document.addEventListener('pointerup',()=>stopHeartHold(true));document.addEventListener('pointercancel',()=>stopHeartHold(false));
+document.addEventListener('click',e=>{const historyTab=e.target.closest('[data-history-tab]');if(historyTab){const id=historyTab.dataset.historyTab,period=historyTab.dataset.period;document.querySelectorAll(`[data-history-tab="${id}"]`).forEach(b=>b.setAttribute('aria-selected',String(b===historyTab)));document.querySelectorAll(`[data-history-panel="${id}"]`).forEach(panel=>panel.hidden=panel.dataset.period!==period);return}const action=e.target.closest('[data-action]')?.dataset.action;if(action){switch(action){case'show-signup':showAuth('signup');break;case'show-login':showAuth('login');break;case'go-home':go('home');break;case'go-circle':go('circle');break;case'go-requests':go('requests');break;case'go-activity':go('activity');break;case'go-profile':go('profile');break;case'open-profile-edit':openProfileEdit('personal');break;case'open-personal-details':openProfileEdit('personal');break;case'open-profile-photo':openProfileEdit('photo');break;case'close-profile-edit':closeProfileEdit();break;case'back-circle':go('circle');break;case'open-add':openAdd();break;case'close-add':closeAdd();break;case'add-friend':sendFriendRequest();break;case'save-profile':saveProfile();break;case'logout':logout();break;case'copy-username':copyUsername();break;case'set-special':setSpecialPerson();break;case'clear-activity':clearAllNotifications();break;case'remove-friend':removeFriend(e.target.closest('[data-remove-username]')?.dataset.removeUsername);break}}const wish=e.target.closest('[data-send-birthday-wish]');if(wish){e.stopPropagation();sendBirthdayWish(wish.dataset.sendBirthdayWish);return}const one=e.target.closest('[data-clear-one]');if(one){e.stopPropagation();clearOneNotification(one.dataset.clearOne);return}const wishClear=e.target.closest('[data-clear-wish]');if(wishClear){e.stopPropagation();clearBirthdayWish(wishClear.dataset.clearWish);return}const accept=e.target.closest('[data-request-accept]');if(accept){respondRequest(accept.dataset.requestAccept,true);return}const decline=e.target.closest('[data-request-decline]');if(decline){respondRequest(decline.dataset.requestDecline,false);return}const heart=e.target.closest('[data-heart]');if(heart){e.stopPropagation();if(heartHold.suppressClick)return;sendHeart(heart.dataset.heart);return}const friend=e.target.closest('[data-friend]');if(friend){openDetail(friend.dataset.friend);return}const af=e.target.closest('[data-activity-friend]');if(af){openDetail(af.dataset.activityFriend);return}});
+document.getElementById('genderTrigger').addEventListener('click',()=>{const menu=document.getElementById('genderMenu'),open=menu.hidden;menu.hidden=!open;document.getElementById('genderTrigger').setAttribute('aria-expanded',String(open))});document.getElementById('genderMenu').addEventListener('click',e=>{const option=e.target.closest('[data-gender-value]');if(!option)return;document.getElementById('editGender').value=option.dataset.genderValue;profileDirty=true;syncGenderPicker();closeGenderMenu()});document.addEventListener('click',e=>{if(!e.target.closest('.gender-picker'))closeGenderMenu()});
+document.getElementById('friendSearch').addEventListener('input',renderCircle);document.getElementById('specialUsername').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();setSpecialPerson()}});document.getElementById('addOverlay').addEventListener('click',e=>{if(e.target.id==='addOverlay')closeAdd()});document.getElementById('profileEditOverlay').addEventListener('click',e=>{if(e.target.id==='profileEditOverlay')closeProfileEdit()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfileEdit()});document.getElementById('addUsername').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendFriendRequest()}});document.getElementById('editName').addEventListener('input',()=>profileDirty=true);document.getElementById('editUsername').addEventListener('input',e=>{profileDirty=true;e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9._]/g,'').slice(0,20)});document.getElementById('editGender').addEventListener('change',()=>profileDirty=true);document.getElementById('editBirthday').addEventListener('input',e=>{profileDirty=true;let v=e.target.value.replace(/[^0-9]/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'-'+v.slice(2);e.target.value=v;});document.getElementById('profilePhotoFile').addEventListener('change',e=>loadImageFile(e.target.files[0]));
+const cropFrame=document.getElementById('photoCropFrame');
+if(cropFrame){
+ const activePointers=new Map();let dragStart=null,pinchStart=null;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const paintCrop=()=>paintPhotoCrop();
+ cropFrame.addEventListener('pointerdown',e=>{
+  if(!stagedPhotoFile)return;e.preventDefault();
+  try{cropFrame.setPointerCapture(e.pointerId)}catch(_){ }
+  activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(activePointers.size===1){dragStart={x:e.clientX,y:e.clientY,cx:photoCrop.x,cy:photoCrop.y};pinchStart=null;}
+  else if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),zoom:photoCrop.zoom};dragStart=null;}
+ });
+ cropFrame.addEventListener('pointermove',e=>{
+  if(!activePointers.has(e.pointerId)||!stagedPhotoFile)return;e.preventDefault();
+  activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const rect=cropFrame.getBoundingClientRect();
+  if(activePointers.size===1&&dragStart){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;photoCrop.x=clamp(dragStart.cx-(dx/rect.width)*100,0,100);photoCrop.y=clamp(dragStart.cy-(dy/rect.height)*100,0,100);}
+  else if(activePointers.size>=2&&pinchStart){const pts=[...activePointers.values()].slice(0,2),dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);photoCrop.zoom=clamp(pinchStart.zoom*(dist/Math.max(1,pinchStart.distance)),1,3);}
+  paintCrop();
+ });
+ const endCropPointer=e=>{
+  activePointers.delete(e.pointerId);pinchStart=null;
+  if(activePointers.size===1){const [pt]=activePointers.values();dragStart={x:pt.x,y:pt.y,cx:photoCrop.x,cy:photoCrop.y};}
+  else dragStart=null;
+ };
+ cropFrame.addEventListener('pointerup',endCropPointer);cropFrame.addEventListener('pointercancel',endCropPointer);cropFrame.addEventListener('lostpointercapture',e=>{if(activePointers.has(e.pointerId))endCropPointer(e)});
+ window.addEventListener('resize',paintCrop);
+}
+document.getElementById('newUsername').addEventListener('input',e=>{const p=e.target.selectionStart,clean=e.target.value.toLowerCase().replace(/[^a-z0-9._]/g,'').slice(0,20);if(clean!==e.target.value){e.target.value=clean;e.target.setSelectionRange(Math.min(p,clean.length),Math.min(p,clean.length))}});
+sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'){setTimeout(()=>refresh(),0)}else if(event==='SIGNED_OUT'){db={users:{},current:null,requests:[],hearts:[],dailyCounts:[],notifications:[],profile:null};if(liveChannel){sb.removeChannel(liveChannel);liveChannel=null;liveUserId=null}}});
+(async()=>{await refresh()})();
+
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('activity')?.classList.contains('active'))renderActivity()});
+</script>
+</body>
+</html>
+<!-- Responsive tablet and desktop layouts. Mobile styles above remain unchanged. -->
+<style>
+/* iPad / tablet: preserve the familiar bottom navigation, use the extra width. */
+@media (min-width:600px) and (max-width:1023px){
+  body{padding:0;background:var(--paper)}
+  .app{width:100%;max-width:900px;min-height:100dvh;margin:0 auto;border-radius:0;box-shadow:none;overflow:visible}
+  .screen{width:100%;max-width:820px;margin:0 auto;padding:0 34px 125px;min-height:100dvh}
+  .auth-screen{min-height:100dvh;padding:48px 40px}
+  .auth-inner{max-width:520px}
+  .auth-title{font-size:50px;max-width:440px}
+  .auth-copy{max-width:440px;font-size:14px}
+  .topbar{height:78px}
+  .page-head{padding:30px 0 27px}
+  .page-title,.page-title em{font-size:40px}
+  .lede{font-size:14px;max-width:560px}
+  .welcome{padding:30px;margin:18px 0 32px}
+  .welcome h1{font-size:36px;max-width:390px}
+  .welcome p{font-size:13px;max-width:420px}
+  .friend-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .circle-grid,.friend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .circle-grid .friend-card,.friend-grid .friend-card{min-height:205px;padding:15px}
+  .circle-grid .avatar,.friend-grid .avatar{height:120px}
+  .activity-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .stats{gap:14px}
+  .stat{padding:20px}
+  .profile-cover{height:155px}
+  .profile-person .avatar{width:84px;height:84px}
+  .panel{padding:22px;border-radius:20px}
+  .bottom-nav{width:min(900px,100%);height:88px;bottom:0;border-radius:0;padding:12px 10px calc(12px + env(safe-area-inset-bottom));}
+  .bottom-nav button{width:100px;font-size:9px}
+  .nav-icon{font-size:22px}
+  .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+  .sheet{width:min(560px,100%);padding:28px}
+}
+
+/* Laptop and desktop: navigation moves to the top and the app becomes a wide workspace. */
+@media (min-width:1024px){
+  body{padding:0;background:#efeee8}
+  .app{width:100%;max-width:1440px;min-height:100vh;margin:0 auto;border-radius:0;box-shadow:0 0 70px rgba(36,52,42,.06);overflow:visible;background:var(--paper)}
+  .screen{width:100%;max-width:1160px;min-height:calc(100vh - 82px);margin:0 auto;padding:105px 52px 70px}
+  .auth-screen{min-height:100vh;padding:70px 7vw;align-items:center}
+  .auth-inner{max-width:560px;padding:42px 48px;background:var(--white);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+  .auth-title{font-size:54px;max-width:470px;margin-top:48px}
+  .script{font-size:30px}
+  .auth-copy{font-size:14px;max-width:430px}
+  .field{margin:18px 0}
+  .field label{font-size:10px}
+  .field input{height:56px;font-size:14px;border-radius:15px}
+  .primary{min-height:56px;border-radius:15px;font-size:11px}
+  .topbar{height:76px;margin-bottom:4px}
+  .topbar .brand{font-size:25px}
+  .avatar-mini{width:42px;height:42px;flex-basis:42px;font-size:13px}
+  .page-head{padding:32px 0 30px}
+  .eyebrow{font-size:10px}
+  .page-title,.page-title em{font-size:44px;letter-spacing:-2px}
+  .lede{font-size:14px;max-width:620px}
+  .welcome{padding:34px 38px;margin:16px 0 36px;border-radius:26px}
+  .welcome h1{font-size:39px;max-width:440px}
+  .welcome p{font-size:13px;max-width:460px}
+  .welcome-foot{max-width:540px}
+  .code-label{font-size:9px}
+  .code-value{font-size:15px}
+  .copy-btn{padding:12px 16px;font-size:10px}
+  .section-row{margin:30px 0 16px}
+  .section-row h2{font-size:19px}
+  .friend-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+  .circle-grid,.friend-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .circle-grid .friend-card,.friend-grid .friend-card{min-height:220px;padding:16px;border-radius:20px}
+  .circle-grid .avatar,.friend-grid .avatar{height:130px;border-radius:15px}
+  .friend-name{font-size:13px}
+  .friend-handle{font-size:11px}
+  .heart-btn{width:46px;height:46px}
+  .activity-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .activity-card{padding:16px;border-radius:18px}
+  .activity-copy{font-size:13px}
+  .activity-time{font-size:9px}
+  .stats{max-width:540px;gap:16px}
+  .stat{padding:21px;border-radius:18px}
+  .stat strong{font-size:28px}
+  .profile-cover{height:180px;border-radius:24px}
+  .profile-person{margin-left:18px;gap:17px}
+  .profile-person .avatar{width:88px;height:88px;border-radius:25px}
+  .profile-person h2{font-size:25px}
+  .panel{padding:23px;border-radius:20px;margin:16px 0}
+  .panel h3{font-size:15px}
+  .photo-adjust{max-width:760px;margin:0 auto}
+  .photo-preview-frame{max-width:520px;margin:0 auto}
+  .screen#detail{padding-top:24px}.detail-back{padding:20px 0 24px}
+  .detail-hero{max-width:760px;padding:32px;border-radius:26px}
+  .detail-hero h1{font-size:34px}
+  .bottom-nav{position:fixed;top:0;bottom:auto;left:50%;transform:translateX(-50%);width:min(1440px,100%);height:82px;padding:10px max(40px,calc((100% - 1120px)/2));border-top:0;border-bottom:1px solid var(--line);border-radius:0;background:#fffefaed;justify-content:center;gap:12px;box-shadow:0 8px 24px rgba(36,52,42,.035)}
+  .bottom-nav button{width:150px;max-width:18%;font-size:9px;gap:6px;border-radius:13px;transition:background .15s,color .15s}
+  .bottom-nav button:hover{background:#f4f2ec;color:var(--forest)}
+  .nav-icon{font-size:22px}
+  .bottom-nav button.active{background:#f4f2ec}
+  .toast{bottom:28px}
+  .overlay{align-items:center}
+  .sheet{width:min(520px,100%);padding:30px;border-radius:25px}
+}
+
+/* Extra-wide monitors: keep reading widths comfortable instead of stretching content. */
+@media (min-width:1440px){
+  .screen{max-width:1220px;padding-left:64px;padding-right:64px}
+  .circle-grid,.friend-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+
+<style>
+  /* TABLET + DESKTOP PHOTO FIX
+   Match the mobile card image style.
+   Mobile view remains completely untouched. */
+
+@media (min-width: 600px) {
+
+  /* Friend cards and weekly activity cards */
+  .circle-grid .avatar,
+  .friend-grid .avatar,
+  #weeklyActivity .weekly-person-card .avatar {
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1.06 !important;
+
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e8e8e5;
+  }
+
+  .circle-grid .avatar img,
+  .friend-grid .avatar img,
+  #weeklyActivity .weekly-person-card .avatar img {
+
+    width: 100% !important;
+    height: 100% !important;
+
+    display: block;
+    object-fit: cover !important;
+    object-position: center center;
+
+  }
+
+  /* Special person card: retain the original
+     compact mobile-style image and text layout. */
+
+  .special-person-card {
+    grid-template-columns: 94px minmax(0, 1fr) !important;
+    align-items: center !important;
+  }
+
+  .special-person-card .avatar {
+    width: 94px !important;
+    height: 112px !important;
+    aspect-ratio: auto !important;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .special-person-card .avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center;
+  }
+}
+
+/* Keep long-press heart gestures native-drag/context-menu free on touch devices. */
+.friend-card, .friend-card * { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.friend-card img { -webkit-user-drag:none!important; user-drag:none!important; pointer-events:none!important; -webkit-touch-callout:none!important; }
+.friend-card,.friend-card button,.friend-card img { -webkit-touch-callout:none!important; }
+.friend-open { -webkit-user-drag:none!important; user-select:none!important; -webkit-user-select:none!important; }
+.heart-btn[data-heart] { touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+</style>
+
